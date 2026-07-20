@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Icarus Dynamics LLC — Advanced R&D and engineering solutions for defense and national security applications. Bryan, TX." />
-  <title>Icarus Dynamics LLC</title>
+  <meta name="description" content="Icarus Dynamics LLC — Mechatronics R&D: precision electrochemical instrumentation, embedded systems and PCB design, and sensor-to-platform integration for unmanned systems. Bryan, TX. CAGE 20G03." />
+  <meta property="og:title" content="Icarus Dynamics LLC" />
+  <meta property="og:description" content="Precision instrumentation and sensor-to-platform integration for unmanned systems. Mechatronics R&D in Bryan, TX." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://icarusdynamicsllc.com" />
+  <title>Icarus Dynamics LLC — Mechatronics R&amp;D | Precision Instrumentation | Unmanned Systems Integration</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,3 29,26 3,26' fill='none' stroke='%234a90d9' stroke-width='2'/%3E%3Ccircle cx='16' cy='19' r='3' fill='%234a90d9'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    /* ─── Reset & Base ─────────────────────────────────────────────── */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
       --bg:         #0a0a0f;
@@ -26,11 +26,10 @@
       --accent:     #4a90d9;
       --accent-dim: rgba(74,144,217,0.15);
       --font:       'Inter', system-ui, -apple-system, sans-serif;
+      --mono:       'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       background-color: var(--bg);
@@ -41,28 +40,19 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
 
-    /* ─── Scroll-reveal ────────────────────────────────────────────── */
     .reveal {
       opacity: 0;
       transform: translateY(18px);
       transition: opacity 0.55s ease, transform 0.55s ease;
     }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    /* ─── Nav ──────────────────────────────────────────────────────── */
+    /* ─── Nav ─── */
     nav {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       z-index: 100;
       display: flex;
       align-items: center;
@@ -82,15 +72,13 @@
       text-transform: uppercase;
       color: #fff;
     }
-
-    .nav-logo span {
-      color: var(--accent);
-    }
+    .nav-logo span { color: var(--accent); }
 
     .nav-links {
       display: flex;
-      gap: 2.5rem;
+      gap: 2.2rem;
       list-style: none;
+      align-items: center;
     }
 
     .nav-links a {
@@ -101,34 +89,29 @@
       color: var(--text-muted);
       transition: color 0.2s;
     }
+    .nav-links a:hover { color: var(--text); }
 
-    .nav-links a:hover {
-      color: var(--text);
+    .nav-cta {
+      padding: 0.45rem 1rem;
+      border: 1px solid var(--accent);
+      color: var(--accent) !important;
+      transition: background 0.2s, color 0.2s;
     }
+    .nav-cta:hover { background: var(--accent); color: #fff !important; }
 
-    /* ─── Hero ─────────────────────────────────────────────────────── */
+    /* ─── Hero ─── */
     #hero {
       position: relative;
-      min-height: 100svh;
+      min-height: 92svh;
       display: flex;
       align-items: center;
-      padding: 0 6vw;
+      padding: 8rem 6vw 4rem;
       overflow: hidden;
     }
 
-    /* Geometric SVG background */
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-    }
+    .hero-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 
-    .hero-content {
-      position: relative;
-      z-index: 1;
-      max-width: 700px;
-    }
+    .hero-content { position: relative; z-index: 1; max-width: 760px; }
 
     .hero-eyebrow {
       display: inline-flex;
@@ -141,7 +124,6 @@
       color: var(--accent);
       margin-bottom: 2rem;
     }
-
     .hero-eyebrow::before {
       content: '';
       display: block;
@@ -151,28 +133,31 @@
     }
 
     h1 {
-      font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+      font-size: clamp(2rem, 4.6vw, 3.5rem);
       font-weight: 700;
-      line-height: 1.1;
+      line-height: 1.12;
       letter-spacing: -0.02em;
       color: #fff;
       margin-bottom: 1.5rem;
     }
+    h1 .accent { color: var(--accent); }
 
     .hero-sub {
       font-size: clamp(1rem, 1.6vw, 1.15rem);
       font-weight: 300;
       color: var(--text-muted);
-      max-width: 480px;
+      max-width: 560px;
       line-height: 1.7;
-      margin-bottom: 2.8rem;
+      margin-bottom: 2.6rem;
     }
+
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
 
     .btn-primary {
       display: inline-flex;
       align-items: center;
       gap: 0.6rem;
-      padding: 0.85rem 2rem;
+      padding: 0.85rem 1.8rem;
       background: var(--accent);
       color: #fff;
       font-family: var(--font);
@@ -184,24 +169,47 @@
       cursor: pointer;
       transition: background 0.2s, transform 0.15s;
     }
+    .btn-primary:hover { background: #5fa0e6; transform: translateY(-1px); }
+    .btn-primary svg { transition: transform 0.2s; }
+    .btn-primary:hover svg { transform: translateX(3px); }
 
-    .btn-primary:hover {
-      background: #5fa0e6;
-      transform: translateY(-1px);
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.85rem 1.8rem;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Hero identifier strip */
+    .hero-ids {
+      margin-top: 3.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 2rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+    .hero-ids span b {
+      color: rgba(255,255,255,0.35);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      margin-right: 0.45em;
     }
 
-    .btn-primary svg {
-      transition: transform 0.2s;
-    }
-
-    .btn-primary:hover svg {
-      transform: translateX(3px);
-    }
-
-    /* ─── Section Base ─────────────────────────────────────────────── */
-    section {
-      padding: 8rem 6vw;
-    }
+    /* ─── Section Base ─── */
+    section { padding: 7rem 6vw; }
 
     .section-label {
       display: inline-flex;
@@ -212,9 +220,8 @@
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 3.5rem;
+      margin-bottom: 3rem;
     }
-
     .section-label::before {
       content: '';
       display: block;
@@ -223,10 +230,17 @@
       background: var(--accent);
     }
 
-    /* ─── Capabilities ─────────────────────────────────────────────── */
-    #capabilities {
-      border-top: 1px solid var(--border);
+    .section-intro {
+      max-width: 640px;
+      font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--text);
+      margin: -1.5rem 0 3rem;
     }
+
+    /* ─── Capabilities ─── */
+    #capabilities { border-top: 1px solid var(--border); }
 
     .cap-grid {
       display: grid;
@@ -237,97 +251,143 @@
 
     .cap-card {
       background: var(--bg-card);
-      padding: 3rem 2.5rem;
+      padding: 2.6rem 2.2rem;
       display: flex;
       flex-direction: column;
-      gap: 1.2rem;
+      gap: 1.1rem;
     }
 
-    .cap-icon {
-      width: 40px;
-      height: 40px;
+    .cap-icon { width: 38px; height: 38px; color: var(--accent); flex-shrink: 0; }
+
+    .cap-title { font-size: 1rem; font-weight: 600; color: #fff; line-height: 1.3; }
+
+    .cap-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.65; }
+
+    /* ─── R&D / Work ─── */
+    #work { border-top: 1px solid var(--border); }
+
+    .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+    .work-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 2.6rem 2.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .work-tag {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
       color: var(--accent);
-      flex-shrink: 0;
     }
 
-    .cap-title {
-      font-size: 1rem;
-      font-weight: 600;
-      color: #fff;
-      line-height: 1.3;
-    }
+    .work-title { font-size: 1.15rem; font-weight: 600; color: #fff; line-height: 1.3; }
 
-    .cap-desc {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      line-height: 1.65;
-    }
+    .work-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
 
-    /* ─── About ────────────────────────────────────────────────────── */
-    #about {
+    .work-specs {
+      margin-top: 0.4rem;
+      padding-top: 1.1rem;
       border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
     }
+    .work-specs li { list-style: none; padding-left: 1.1rem; position: relative; }
+    .work-specs li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); }
 
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6rem;
-      align-items: start;
+    .work-pursuit {
+      margin-top: 2.2rem;
+      padding: 1.4rem 1.8rem;
+      border-left: 2px solid var(--accent);
+      background: var(--bg-surface);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 720px;
     }
+    .work-pursuit strong { color: var(--text); font-weight: 500; }
 
-    .about-statement {
-      font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+    /* ─── Engage ─── */
+    #engage { border-top: 1px solid var(--border); }
+
+    .engage-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 5rem; align-items: start; }
+
+    .deliver-list { display: flex; flex-direction: column; }
+
+    .deliver-item {
+      padding: 1.3rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .deliver-item:first-child { border-top: 1px solid var(--border); }
+
+    .deliver-name { font-size: 0.92rem; font-weight: 600; color: #fff; margin-bottom: 0.25rem; }
+    .deliver-detail { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; }
+
+    .engage-notes { display: flex; flex-direction: column; gap: 1.8rem; }
+
+    .engage-note h3 {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .engage-note p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; }
+
+    /* ─── Company ─── */
+    #company { border-top: 1px solid var(--border); }
+
+    .company-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+
+    .company-statement {
+      font-size: clamp(1.02rem, 1.4vw, 1.15rem);
       font-weight: 300;
       line-height: 1.75;
       color: var(--text);
     }
+    .company-statement p + p { margin-top: 1.2rem; }
 
-    .about-statement p + p {
-      margin-top: 1.2rem;
+    .principal {
+      margin-top: 2.2rem;
+      padding-top: 1.8rem;
+      border-top: 1px solid var(--border);
     }
+    .principal-name { font-size: 0.95rem; font-weight: 600; color: #fff; }
+    .principal-role { font-size: 0.78rem; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.6rem; }
+    .principal-bio { font-size: 0.86rem; color: var(--text-muted); line-height: 1.7; }
 
-    .about-stats {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-
-    .stat-item {
-      padding: 1.6rem 0;
+    .fact-table { width: 100%; border-collapse: collapse; }
+    .fact-table td {
+      padding: 0.85rem 0;
       border-bottom: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
+      font-size: 0.85rem;
+      vertical-align: top;
     }
-
-    .stat-item:first-child {
-      border-top: 1px solid var(--border);
-    }
-
-    .stat-value {
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #fff;
-    }
-
-    .stat-label {
-      font-size: 0.72rem;
+    .fact-table tr:first-child td { border-top: 1px solid var(--border); }
+    .fact-table td:first-child {
       color: var(--text-muted);
-      letter-spacing: 0.05em;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      width: 38%;
+      padding-right: 1rem;
     }
+    .fact-table td:last-child { color: var(--text); font-family: var(--mono); font-size: 0.82rem; }
+    .fact-table .naics-line { display: block; margin-bottom: 0.3rem; }
+    .fact-table .naics-line:last-child { margin-bottom: 0; }
 
-    /* ─── Contact ──────────────────────────────────────────────────── */
-    #contact {
-      border-top: 1px solid var(--border);
-      text-align: center;
-    }
+    /* ─── Contact ─── */
+    #contact { border-top: 1px solid var(--border); text-align: center; }
 
-    .contact-inner {
-      max-width: 560px;
-      margin: 0 auto;
-    }
+    .contact-inner { max-width: 600px; margin: 0 auto; }
 
     .contact-heading {
       font-size: clamp(1.8rem, 3.5vw, 2.6rem);
@@ -341,7 +401,7 @@
     .contact-sub {
       font-size: 0.9rem;
       color: var(--text-muted);
-      margin-bottom: 3rem;
+      margin-bottom: 2.6rem;
       line-height: 1.6;
     }
 
@@ -354,35 +414,30 @@
       border-bottom: 1px solid rgba(74,144,217,0.3);
       padding-bottom: 2px;
       transition: border-color 0.2s, color 0.2s;
-      margin-bottom: 2rem;
+      margin-bottom: 1.4rem;
     }
+    .contact-email:hover { color: #5fa0e6; border-color: rgba(74,144,217,0.7); }
 
-    .contact-email:hover {
-      color: #5fa0e6;
-      border-color: rgba(74,144,217,0.7);
-    }
-
-    .contact-meta {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      line-height: 1.9;
-    }
-
-    .contact-meta strong {
+    .contact-phone {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.95rem;
       color: var(--text);
-      font-weight: 500;
+      margin-bottom: 2.2rem;
     }
+
+    .contact-meta { font-size: 0.78rem; color: var(--text-muted); line-height: 1.9; }
+    .contact-meta strong { color: var(--text); font-weight: 500; }
 
     .contact-divider {
-      width: 1px;
-      height: 1em;
+      width: 1px; height: 1em;
       background: var(--border);
       display: inline-block;
       margin: 0 1rem;
       vertical-align: middle;
     }
 
-    /* ─── Footer ───────────────────────────────────────────────────── */
+    /* ─── Footer ─── */
     footer {
       border-top: 1px solid var(--border);
       padding: 2.5rem 6vw;
@@ -393,77 +448,59 @@
       gap: 1rem;
     }
 
-    .footer-copy {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
+    .footer-copy { font-size: 0.75rem; color: var(--text-muted); }
 
-    .footer-uei {
+    .footer-ids {
+      font-family: var(--mono);
       font-size: 0.72rem;
       color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
       letter-spacing: 0.03em;
+      display: flex;
+      gap: 1.6rem;
     }
-
-    .footer-uei span {
+    .footer-ids span b {
       color: rgba(255,255,255,0.3);
       font-size: 0.65rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       margin-right: 0.4rem;
+      font-weight: 600;
     }
 
-    /* ─── Responsive ───────────────────────────────────────────────── */
+    /* ─── Responsive ─── */
     @media (max-width: 900px) {
-      .cap-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .about-grid {
-        grid-template-columns: 1fr;
-        gap: 4rem;
-      }
+      .cap-grid { grid-template-columns: 1fr; }
+      .work-grid { grid-template-columns: 1fr; }
+      .engage-grid, .company-grid { grid-template-columns: 1fr; gap: 3.5rem; }
     }
 
     @media (max-width: 600px) {
-      nav {
-        padding: 0 5vw;
-      }
-
-      .nav-links {
-        gap: 1.6rem;
-      }
-
-      section {
-        padding: 6rem 5vw;
-      }
-
-      footer {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 2rem 5vw;
-      }
+      nav { padding: 0 5vw; }
+      .nav-links { gap: 1.1rem; }
+      .nav-links li:nth-child(-n+3) { display: none; }
+      section { padding: 5.5rem 5vw; }
+      footer { flex-direction: column; align-items: flex-start; padding: 2rem 5vw; }
+      .footer-ids { flex-direction: column; gap: 0.4rem; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ─── Nav ─────────────────────────────────────────────────────── -->
+  <!-- ─── Nav ─── -->
   <nav>
     <div class="nav-logo">Icarus <span>Dynamics</span></div>
     <ul class="nav-links">
       <li><a href="#capabilities">Capabilities</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#work">R&amp;D</a></li>
+      <li><a href="#engage">Engage</a></li>
+      <li><a href="#company">Company</a></li>
+      <li><a class="nav-cta" href="Icarus_Dynamics_Capability_Statement.pdf" download>Capability Statement</a></li>
     </ul>
   </nav>
 
-  <!-- ─── Hero ─────────────────────────────────────────────────────── -->
+  <!-- ─── Hero ─── -->
   <section id="hero">
-
-    <!-- Geometric SVG background -->
     <svg class="hero-bg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <!-- Grid lines -->
       <defs>
         <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
           <path d="M 80 0 L 0 0 0 80" fill="none" stroke="rgba(74,144,217,0.06)" stroke-width="1"/>
@@ -475,64 +512,52 @@
       </defs>
       <rect width="1440" height="900" fill="url(#grid)"/>
       <rect width="1440" height="900" fill="url(#fade)"/>
-
-      <!-- Abstract geometric frame — right side -->
       <g stroke="rgba(74,144,217,0.18)" stroke-width="1" fill="none">
-        <!-- Outer diamond-like polygon -->
         <polygon points="1050,100 1340,350 1340,550 1050,800 900,550 900,350" />
-        <!-- Inner ring -->
         <polygon points="1050,200 1260,380 1260,520 1050,700 940,520 940,380" />
-        <!-- Cross hairs -->
         <line x1="1050" y1="100" x2="1050" y2="800"/>
         <line x1="900" y1="450" x2="1340" y2="450"/>
-        <!-- Corner ticks -->
         <line x1="900" y1="350" x2="870" y2="320"/>
         <line x1="1340" y1="350" x2="1370" y2="320"/>
         <line x1="900" y1="550" x2="870" y2="580"/>
         <line x1="1340" y1="550" x2="1370" y2="580"/>
       </g>
-
-      <!-- Subtle accent dots -->
       <circle cx="1050" cy="450" r="4" fill="rgba(74,144,217,0.45)"/>
       <circle cx="1050" cy="100" r="2.5" fill="rgba(74,144,217,0.3)"/>
       <circle cx="1050" cy="800" r="2.5" fill="rgba(74,144,217,0.3)"/>
       <circle cx="900" cy="450" r="2.5" fill="rgba(74,144,217,0.3)"/>
       <circle cx="1340" cy="450" r="2.5" fill="rgba(74,144,217,0.3)"/>
-
-      <!-- Small measurement tick marks on cross hairs -->
-      <g stroke="rgba(74,144,217,0.2)" stroke-width="1">
-        <line x1="1045" y1="250" x2="1055" y2="250"/>
-        <line x1="1045" y1="350" x2="1055" y2="350"/>
-        <line x1="1045" y1="550" x2="1055" y2="550"/>
-        <line x1="1045" y1="650" x2="1055" y2="650"/>
-        <line x1="950"  y1="445" x2="950"  y2="455"/>
-        <line x1="1050" y1="445" x2="1050" y2="455"/>
-        <line x1="1150" y1="445" x2="1150" y2="455"/>
-        <line x1="1250" y1="445" x2="1250" y2="455"/>
-      </g>
     </svg>
 
     <div class="hero-content reveal">
-      <div class="hero-eyebrow">Defense R&amp;D</div>
-      <h1>Engineering America's<br>Warfighting Edge</h1>
-      <p class="hero-sub">Advanced R&amp;D and engineering solutions for defense and national security applications.</p>
-      <a href="#contact" class="btn-primary">
-        Contact Us
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M1 7H13M13 7L8 2M13 7L8 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </a>
+      <div class="hero-eyebrow">Mechatronics R&amp;D · Bryan, Texas</div>
+      <h1>Precision instrumentation and sensor-to-platform integration<br><span class="accent">for unmanned systems.</span></h1>
+      <p class="hero-sub">Icarus Dynamics builds the engineering layer that carries a sensor into the field — the precision analog front-end inside it, and the embedded control, power, and platform integration around it. Not a pure integrator. Not a pure chemist.</p>
+      <div class="hero-actions">
+        <a href="Icarus_Dynamics_Capability_Statement.pdf" class="btn-primary" download>
+          Capability Statement
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M7 1V10M7 10L3 6.5M7 10L11 6.5M1.5 13H12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a href="#contact" class="btn-secondary">Contact</a>
+      </div>
+      <div class="hero-ids">
+        <span><b>UEI</b>YN8GEFDBFPG8</span>
+        <span><b>CAGE</b>20G03</span>
+        <span><b>NAICS</b>541330 · 541715 · 334515</span>
+        <span><b>SAM.gov</b>Active</span>
+      </div>
     </div>
   </section>
 
-  <!-- ─── Capabilities ──────────────────────────────────────────────── -->
+  <!-- ─── Capabilities ─── -->
   <section id="capabilities">
     <div class="section-label reveal">Capabilities</div>
 
     <div class="cap-grid">
 
       <div class="cap-card reveal">
-        <!-- Autonomous Systems icon -->
         <svg class="cap-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <rect x="4" y="15" width="32" height="18" rx="2" stroke="currentColor" stroke-width="1.4"/>
           <circle cx="12" cy="24" r="3" stroke="currentColor" stroke-width="1.4"/>
@@ -542,100 +567,212 @@
           <path d="M20 7V10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
           <circle cx="20" cy="6" r="1.5" fill="currentColor"/>
         </svg>
-        <div class="cap-title">Autonomous Systems &amp; Control</div>
-        <p class="cap-desc">Design and development of autonomous vehicle systems and real-time control architectures for contested, GPS-denied operating environments.</p>
+        <div class="cap-title">Unmanned / Robotic Platform Integration</div>
+        <p class="cap-desc">Sensor payload integration, embedded control, and power and data architecture for UGV and UAS platforms — carrying a sensing capability from bench to vehicle.</p>
       </div>
 
-      <div class="cap-card reveal" style="transition-delay: 0.1s;">
-        <!-- Instrumentation icon -->
+      <div class="cap-card reveal" style="transition-delay: 0.08s;">
         <svg class="cap-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <circle cx="20" cy="22" r="13" stroke="currentColor" stroke-width="1.4"/>
-          <path d="M20 9V6M9 22H6M34 22H31" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-          <path d="M12.1 14.1L10 12M27.9 14.1L30 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-          <!-- Needle -->
-          <path d="M20 22L26 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-          <circle cx="20" cy="22" r="2" fill="currentColor"/>
-          <!-- Tick marks -->
-          <path d="M20 11V13M14 13.3L15.2 15M26 13.3L24.8 15" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.5"/>
+          <path d="M4 20 H10 L13 12 L18 28 L22 16 L25 24 L28 20 H36" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="10" cy="20" r="1.5" fill="currentColor"/>
+          <circle cx="28" cy="20" r="1.5" fill="currentColor"/>
         </svg>
-        <div class="cap-title">Advanced Instrumentation</div>
-        <p class="cap-desc">Sensor integration, data acquisition systems, and precision measurement hardware for test range and operational deployment requirements.</p>
+        <div class="cap-title">Precision Electrochemical Instrumentation</div>
+        <p class="cap-desc">Electrochemical impedance spectroscopy (EIS) and potentiostat design: analog front-end, excitation and measurement chain, noise budget, and IC selection rationale.</p>
       </div>
 
-      <div class="cap-card reveal" style="transition-delay: 0.2s;">
-        <!-- Electromechanical icon -->
+      <div class="cap-card reveal" style="transition-delay: 0.16s;">
         <svg class="cap-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect x="5" y="12" width="30" height="18" rx="2" stroke="currentColor" stroke-width="1.4"/>
-          <!-- Gear left -->
-          <circle cx="14" cy="21" r="4" stroke="currentColor" stroke-width="1.3"/>
-          <circle cx="14" cy="21" r="1.5" fill="currentColor"/>
-          <path d="M14 15.5V13M14 29V26.5M8.5 21H6M22 21H19.5M10 16.9L8.4 15.3M19.6 26.7L18 25.1M19.6 16.9L18 18.5M10 26.7L8.4 25.1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-          <!-- Lightning bolt right -->
-          <path d="M26 13L22 21.5H27L23 29" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="8" y="8" width="24" height="24" rx="2" stroke="currentColor" stroke-width="1.4"/>
+          <rect x="15" y="15" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M13 8V4M20 8V4M27 8V4M13 36V32M20 36V32M27 36V32M8 13H4M8 20H4M8 27H4M36 13H32M36 20H32M36 27H32" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
         </svg>
-        <div class="cap-title">Electromechanical Systems</div>
-        <p class="cap-desc">Actuator and drive system design, power electronics, and hardware-in-the-loop integration for ruggedized defense platforms.</p>
+        <div class="cap-title">Embedded Systems &amp; PCB Design</div>
+        <p class="cap-desc">KiCad schematic capture and layout, microcontroller firmware, and precision analog front-ends — full design packages with source, Gerbers, and BOM.</p>
+      </div>
+
+      <div class="cap-card reveal" style="transition-delay: 0.24s;">
+        <svg class="cap-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M20 4L34 12V28L20 36L6 28V12L20 4Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M20 4V20M20 20L6 12M20 20L34 12M20 20V36" stroke="currentColor" stroke-width="1.2" opacity="0.6"/>
+        </svg>
+        <div class="cap-title">Additive Manufacturing &amp; Rapid Prototyping</div>
+        <p class="cap-desc">Functional fixtures, enclosures, and mechanism prototypes — an integrated design-build workflow from CAD (Fusion 360, OpenSCAD) to physical hardware in-house.</p>
+      </div>
+
+      <div class="cap-card reveal" style="transition-delay: 0.32s;">
+        <svg class="cap-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M6 20 C6 12, 14 12, 20 16 C26 20, 34 20, 34 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          <path d="M6 30 C6 24, 13 24, 19 27 C25 30, 34 30, 34 23" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.6"/>
+          <circle cx="6" cy="20" r="2" fill="currentColor"/>
+          <circle cx="34" cy="12" r="2" fill="currentColor"/>
+        </svg>
+        <div class="cap-title">Soft Robotics &amp; Electrokinetics</div>
+        <p class="cap-desc">Compliant mechanism design and electroosmotic pump (EOP) development for electrokinetic fluid handling and unconventional actuation.</p>
+      </div>
+
+      <div class="cap-card reveal" style="transition-delay: 0.4s;">
+        <svg class="cap-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M20 12V20L26 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M20 2V6M38 20H34M20 38V34M2 20H6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+        <div class="cap-title">Fast Prototype Turnaround</div>
+        <p class="cap-desc">Direct principal engagement with no layered management overhead. Design through fabrication under one roof — board revisions in weeks, printed fixtures in days.</p>
       </div>
 
     </div>
   </section>
 
-  <!-- ─── About ─────────────────────────────────────────────────────── -->
-  <section id="about">
-    <div class="section-label reveal">About</div>
+  <!-- ─── R&D / Work ─── -->
+  <section id="work">
+    <div class="section-label reveal">R&amp;D</div>
+    <p class="section-intro reveal">Documented, self-funded engineering work — designed, built, and characterized in-house.</p>
 
-    <div class="about-grid">
+    <div class="work-grid">
 
-      <div class="about-statement reveal">
-        <p>Icarus Dynamics LLC is an engineering R&amp;D firm focused on applied research and prototype development for defense and national security customers.</p>
-        <p>We operate at the boundary between rigorous engineering analysis and rapid hardware realization — moving programs from concept to testable prototype without the overhead of a large prime.</p>
-        <p>Based in Bryan, Texas, we serve government customers directly and as a subcontractor to prime defense contractors.</p>
+      <div class="work-card reveal">
+        <div class="work-tag">Instrumentation</div>
+        <div class="work-title">Research-Grade EIS Potentiostat</div>
+        <p class="work-desc">Design and documentation of a research-grade electrochemical impedance spectroscopy potentiostat: full analog front-end architecture, excitation and measurement chain, and signal-path design for low-noise impedance measurement.</p>
+        <ul class="work-specs">
+          <li>Analog front-end designed and documented down to the noise budget</li>
+          <li>Component-level IC selection rationale for the full measurement chain</li>
+          <li>KiCad schematic capture and PCB layout</li>
+        </ul>
       </div>
 
-      <div class="about-stats reveal" style="transition-delay: 0.12s;">
-        <div class="stat-item">
-          <div class="stat-value">Texas A&amp;M Trained</div>
-          <div class="stat-label">Engineering foundation rooted in rigorous academic and research tradition</div>
+      <div class="work-card reveal" style="transition-delay: 0.1s;">
+        <div class="work-tag">Electrokinetics</div>
+        <div class="work-title">Electroosmotic Pump Hardware</div>
+        <p class="work-desc">Development of electroosmotic pump (EOP) hardware for electrokinetic fluid handling — solid-state pumping with no moving parts, applicable to microfluidics, thermal management, and compact fluid-delivery systems.</p>
+        <ul class="work-specs">
+          <li>Pump hardware developed for electrokinetic fluid handling</li>
+          <li>Supporting drive electronics and integration</li>
+          <li>3D-printed test fixtures and enclosures produced in-house</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="work-pursuit reveal">
+      <strong>Current pursuit:</strong> Army SBIR Phase I proposal in decentralized collaborative autonomy for counter-UAS applications — multi-agent coordination under communications-denied conditions.
+    </div>
+  </section>
+
+  <!-- ─── Engage ─── -->
+  <section id="engage">
+    <div class="section-label reveal">How We Engage</div>
+    <p class="section-intro reveal">Defined work products with complete documentation — scoped for task orders, build-to-print work, and R&amp;D subcontracts.</p>
+
+    <div class="engage-grid">
+
+      <div class="deliver-list reveal">
+        <div class="deliver-item">
+          <div class="deliver-name">Electronics Design Packages</div>
+          <div class="deliver-detail">KiCad source, Gerbers, BOM, and assembly documentation — schematic through layout, with design rationale.</div>
         </div>
-        <div class="stat-item">
-          <div class="stat-value">SBIR Eligible</div>
-          <div class="stat-label">Qualified small business for Phase I / Phase II SBIR &amp; STTR awards</div>
+        <div class="deliver-item">
+          <div class="deliver-name">Embedded Firmware</div>
+          <div class="deliver-detail">Microcontroller firmware delivered with source, build instructions, and interface documentation.</div>
         </div>
-        <div class="stat-item">
-          <div class="stat-value">Rapid Prototyping Capable</div>
-          <div class="stat-label">Integrated design-build workflow from CAD to functional hardware</div>
+        <div class="deliver-item">
+          <div class="deliver-name">Test Reports &amp; Analysis</div>
+          <div class="deliver-detail">Bench characterization with measured data, noise-budget analysis, and component-selection rationale.</div>
         </div>
-        <div class="stat-item">
-          <div class="stat-value">Unclassified R&amp;D Focus</div>
-          <div class="stat-label">Research and development scoped for unclassified program environments</div>
+        <div class="deliver-item">
+          <div class="deliver-name">Fixtures, Enclosures &amp; Mechanisms</div>
+          <div class="deliver-detail">Functional 3D-printed hardware with native CAD and STEP files — from need to physical part in days.</div>
+        </div>
+        <div class="deliver-item">
+          <div class="deliver-name">Sensor Payload Integration</div>
+          <div class="deliver-detail">Payload mechanical, electrical, and data integration onto UGV/UAS platforms, with interface control documentation.</div>
+        </div>
+      </div>
+
+      <div class="engage-notes reveal" style="transition-delay: 0.1s;">
+        <div class="engage-note">
+          <h3>Capacity, Honestly</h3>
+          <p>Icarus Dynamics is a single-principal firm. We take on task-order-scale work — weeks-to-months prototyping, design packages, and test support — and pursue larger scope through teaming arrangements. You work directly with the engineer doing the work.</p>
+        </div>
+        <div class="engage-note">
+          <h3>Compliance Posture</h3>
+          <p>U.S. person, all work performed in the United States. ITAR-aware handling of technical data. Unclassified programs only. Registered and active in SAM.gov.</p>
+        </div>
+        <div class="engage-note">
+          <h3>Contract Vehicles</h3>
+          <p>SBIR / STTR (Phase I &amp; II eligible), open BAAs, subcontracts and consulting agreements with primes and research institutions, purchase orders, and micro-purchases.</p>
         </div>
       </div>
 
     </div>
   </section>
 
-  <!-- ─── Contact ───────────────────────────────────────────────────── -->
+  <!-- ─── Company ─── -->
+  <section id="company">
+    <div class="section-label reveal">Company</div>
+
+    <div class="company-grid">
+
+      <div class="reveal">
+        <div class="company-statement">
+          <p>Icarus Dynamics LLC is an engineering R&amp;D firm in Bryan, Texas, focused on applied research and prototype development at the boundary between precision sensing and fielded platforms.</p>
+          <p>We bridge disciplines that are usually bought separately: the electrochemical sensing front-end and the embedded control layer that carries it. That combination — instrumentation rigor plus platform integration — is the firm's core differentiator.</p>
+        </div>
+        <div class="principal">
+          <div class="principal-name">Bradley Brewington</div>
+          <div class="principal-role">Principal Engineer</div>
+          <p class="principal-bio">Texas A&amp;M mechatronics engineering background. Hands-on across the full digital thread: precision analog design, embedded firmware, PCB layout, CAD, and additive fabrication. Every project is principal-led.</p>
+        </div>
+      </div>
+
+      <div class="reveal" style="transition-delay: 0.1s;">
+        <table class="fact-table">
+          <tr><td>Legal Name</td><td>Icarus Dynamics LLC</td></tr>
+          <tr><td>UEI</td><td>YN8GEFDBFPG8</td></tr>
+          <tr><td>CAGE</td><td>20G03</td></tr>
+          <tr><td>NAICS</td><td>
+            <span class="naics-line">541330 — Engineering Services</span>
+            <span class="naics-line">541715 — Physical &amp; Engineering R&amp;D</span>
+            <span class="naics-line">334515 — Electricity/Signal Test Instruments</span>
+          </td></tr>
+          <tr><td>Business Type</td><td>Small Business (self-certified)</td></tr>
+          <tr><td>SAM.gov</td><td>Active</td></tr>
+          <tr><td>Facility</td><td>Bryan, TX 77802 — unclassified</td></tr>
+          <tr><td>SBIR / STTR</td><td>Eligible, Phase I &amp; II</td></tr>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── Contact ─── -->
   <section id="contact">
     <div class="contact-inner reveal">
       <div class="section-label" style="justify-content: center; margin-bottom: 2rem;">Contact</div>
       <h2 class="contact-heading">Work With Us</h2>
-      <p class="contact-sub">Accepting SBIR/STTR and open BAA inquiries. For teaming arrangements and program inquiries, reach out directly.</p>
-      <a href="mailto:bradbrewington@icarusdynamicsllc.com" class="contact-email">bradley@icarusdynamicsllc.com</a>
+      <p class="contact-sub">Accepting SBIR/STTR teaming, open BAA inquiries, subcontract and task-order work, and prototyping engagements. Reach the principal directly.</p>
+      <a href="mailto:bradbrewington@icarusdynamicsllc.com" class="contact-email">bradbrewington@icarusdynamicsllc.com</a>
+      <span class="contact-phone">(703) 508-1060</span>
       <div class="contact-meta">
-        <strong>Bryan, TX</strong>
+        <strong>Bradley Brewington · Bryan, TX</strong>
         <span class="contact-divider"></span>
         SBIR / STTR &nbsp;·&nbsp; Open BAA &nbsp;·&nbsp; Prime &amp; Sub Teaming
       </div>
     </div>
   </section>
 
-  <!-- ─── Footer ────────────────────────────────────────────────────── -->
+  <!-- ─── Footer ─── -->
   <footer>
     <div class="footer-copy">&copy; 2026 Icarus Dynamics LLC. All rights reserved.</div>
-    <div class="footer-uei"><span>UEI</span>YN8GEFDBFPG8</div>
+    <div class="footer-ids">
+      <span><b>UEI</b>YN8GEFDBFPG8</span>
+      <span><b>CAGE</b>20G03</span>
+      <span><b>SAM</b>Active</span>
+    </div>
   </footer>
 
-  <!-- ─── Scroll-reveal JS ──────────────────────────────────────────── -->
+  <!-- ─── Scroll-reveal JS ─── -->
   <script>
     (function () {
       const els = document.querySelectorAll('.reveal');
