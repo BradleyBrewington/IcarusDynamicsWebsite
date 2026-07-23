@@ -3,13 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Icarus Dynamics LLC — Mechatronics R&D: precision electrochemical instrumentation, embedded systems and PCB design, and sensor-to-platform integration for unmanned systems. Bryan, TX. CAGE 20G03." />
-  <meta property="og:title" content="Icarus Dynamics LLC" />
-  <meta property="og:description" content="Precision instrumentation and sensor-to-platform integration for unmanned systems. Mechatronics R&D in Bryan, TX." />
+  <meta name="description" content="Icarus Dynamics LLC — Mechatronics R&D: autonomous and multi-agent systems, embedded systems and PCB design, precision instrumentation, and sensor-to-platform integration for unmanned systems. Bryan, TX. CAGE 20G03." />
+  <meta property="og:title" content="Icarus Dynamics LLC — Autonomous &amp; Unmanned Systems R&amp;D" />
+  <meta property="og:description" content="Autonomy, embedded control, and precision instrumentation for unmanned systems. Mechatronics R&D in Bryan, TX." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://icarusdynamicsllc.com" />
-  <title>Icarus Dynamics LLC — Mechatronics R&amp;D | Precision Instrumentation | Unmanned Systems Integration</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,3 29,26 3,26' fill='none' stroke='%234a90d9' stroke-width='2'/%3E%3Ccircle cx='16' cy='19' r='3' fill='%234a90d9'/%3E%3C/svg%3E" />
+  <meta property="og:image" content="https://icarusdynamicsllc.com/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://icarusdynamicsllc.com/assets/og-image.png" />
+  <title>Icarus Dynamics LLC — Autonomous Systems · Precision Instrumentation · Unmanned Systems R&amp;D</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -66,6 +72,9 @@
     }
 
     .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
       font-size: 0.85rem;
       font-weight: 700;
       letter-spacing: 0.18em;
@@ -73,6 +82,8 @@
       color: #fff;
     }
     .nav-logo span { color: var(--accent); }
+    .nav-mark { height: 30px; width: auto; display: block; }
+    @media (max-width: 400px) { .nav-wordmark { display: none; } }
 
     .nav-links {
       display: flex;
@@ -448,6 +459,8 @@
       gap: 1rem;
     }
 
+    .footer-brand { display: flex; align-items: center; gap: 0.7rem; }
+    .footer-mark { height: 26px; width: auto; opacity: 0.85; }
     .footer-copy { font-size: 0.75rem; color: var(--text-muted); }
 
     .footer-ids {
@@ -488,7 +501,10 @@
 
   <!-- ─── Nav ─── -->
   <nav>
-    <div class="nav-logo">Icarus <span>Dynamics</span></div>
+    <a class="nav-logo" href="#hero" aria-label="Icarus Dynamics — home">
+      <img class="nav-mark" src="assets/logo-mark.png" alt="Icarus Dynamics logo" width="24" height="30" />
+      <span class="nav-wordmark">Icarus <span>Dynamics</span></span>
+    </a>
     <ul class="nav-links">
       <li><a href="#capabilities">Capabilities</a></li>
       <li><a href="#work">R&amp;D</a></li>
@@ -531,8 +547,8 @@
 
     <div class="hero-content reveal">
       <div class="hero-eyebrow">Mechatronics R&amp;D · Bryan, Texas</div>
-      <h1>Precision instrumentation and sensor-to-platform integration<br><span class="accent">for unmanned systems.</span></h1>
-      <p class="hero-sub">Icarus Dynamics builds the engineering layer that carries a sensor into the field — the precision analog front-end inside it, and the embedded control, power, and platform integration around it. Not a pure integrator. Not a pure chemist.</p>
+      <h1>Autonomy, embedded control, and precision sensing<br><span class="accent">for unmanned systems.</span></h1>
+      <p class="hero-sub">Icarus Dynamics builds the engineering layer that turns a platform into a fielded capability — the autonomy and coordination that direct it, the embedded control and power that run it, and the precision sensing front-end inside it. Not a pure integrator. Not a pure chemist.</p>
       <div class="hero-actions">
         <a href="Icarus_Dynamics_Capability_Statement.pdf" class="btn-primary" download>
           Capability Statement
@@ -559,6 +575,18 @@
 
       <div class="cap-card reveal">
         <svg class="cap-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="20" cy="9" r="3.2" stroke="currentColor" stroke-width="1.4"/>
+          <circle cx="8" cy="30" r="3.2" stroke="currentColor" stroke-width="1.4"/>
+          <circle cx="32" cy="30" r="3.2" stroke="currentColor" stroke-width="1.4"/>
+          <circle cx="20" cy="22" r="2.4" stroke="currentColor" stroke-width="1.3"/>
+          <path d="M20 12.2L20 19.6M17.6 11L10 27.8M22.4 11L30 27.8M11 30H29M18 20.6L10.6 28M22 20.6L29.4 28" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.75"/>
+        </svg>
+        <div class="cap-title">Autonomous &amp; Multi-Agent Systems</div>
+        <p class="cap-desc">Coordination and decision-making for autonomous platforms — decentralized task allocation, multi-agent planning, and onboard (edge-AI) autonomy, evaluated in simulation before hardware.</p>
+      </div>
+
+      <div class="cap-card reveal" style="transition-delay: 0.08s;">
+        <svg class="cap-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <rect x="4" y="15" width="32" height="18" rx="2" stroke="currentColor" stroke-width="1.4"/>
           <circle cx="12" cy="24" r="3" stroke="currentColor" stroke-width="1.4"/>
           <circle cx="28" cy="24" r="3" stroke="currentColor" stroke-width="1.4"/>
@@ -571,7 +599,7 @@
         <p class="cap-desc">Sensor payload integration, embedded control, and power and data architecture for UGV and UAS platforms — carrying a sensing capability from bench to vehicle.</p>
       </div>
 
-      <div class="cap-card reveal" style="transition-delay: 0.08s;">
+      <div class="cap-card reveal" style="transition-delay: 0.16s;">
         <svg class="cap-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M4 20 H10 L13 12 L18 28 L22 16 L25 24 L28 20 H36" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           <circle cx="10" cy="20" r="1.5" fill="currentColor"/>
@@ -581,7 +609,7 @@
         <p class="cap-desc">Electrochemical impedance spectroscopy (EIS) and potentiostat design: analog front-end, excitation and measurement chain, noise budget, and IC selection rationale.</p>
       </div>
 
-      <div class="cap-card reveal" style="transition-delay: 0.16s;">
+      <div class="cap-card reveal" style="transition-delay: 0.24s;">
         <svg class="cap-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <rect x="8" y="8" width="24" height="24" rx="2" stroke="currentColor" stroke-width="1.4"/>
           <rect x="15" y="15" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.4"/>
@@ -591,7 +619,7 @@
         <p class="cap-desc">KiCad schematic capture and layout, microcontroller firmware, and precision analog front-ends — full design packages with source, Gerbers, and BOM.</p>
       </div>
 
-      <div class="cap-card reveal" style="transition-delay: 0.24s;">
+      <div class="cap-card reveal" style="transition-delay: 0.32s;">
         <svg class="cap-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M20 4L34 12V28L20 36L6 28V12L20 4Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
           <path d="M20 4V20M20 20L6 12M20 20L34 12M20 20V36" stroke="currentColor" stroke-width="1.2" opacity="0.6"/>
@@ -600,7 +628,7 @@
         <p class="cap-desc">Functional fixtures, enclosures, and mechanism prototypes — an integrated design-build workflow from CAD (Fusion 360, OpenSCAD) to physical hardware in-house.</p>
       </div>
 
-      <div class="cap-card reveal" style="transition-delay: 0.32s;">
+      <div class="cap-card reveal" style="transition-delay: 0.4s;">
         <svg class="cap-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M6 20 C6 12, 14 12, 20 16 C26 20, 34 20, 34 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/>
           <path d="M6 30 C6 24, 13 24, 19 27 C25 30, 34 30, 34 23" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.6"/>
@@ -611,27 +639,28 @@
         <p class="cap-desc">Compliant mechanism design and electroosmotic pump (EOP) development for electrokinetic fluid handling and unconventional actuation.</p>
       </div>
 
-      <div class="cap-card reveal" style="transition-delay: 0.4s;">
-        <svg class="cap-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width="1.4"/>
-          <path d="M20 12V20L26 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M20 2V6M38 20H34M20 38V34M2 20H6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-        </svg>
-        <div class="cap-title">Fast Prototype Turnaround</div>
-        <p class="cap-desc">Direct principal engagement with no layered management overhead. Design through fabrication under one roof — board revisions in weeks, printed fixtures in days.</p>
-      </div>
-
     </div>
   </section>
 
   <!-- ─── R&D / Work ─── -->
   <section id="work">
     <div class="section-label reveal">R&amp;D</div>
-    <p class="section-intro reveal">Documented, self-funded engineering work — designed, built, and characterized in-house.</p>
+    <p class="section-intro reveal">Documented, self-funded R&amp;D — hardware designed and characterized in-house, and coordination strategies evaluated in simulation.</p>
 
     <div class="work-grid">
 
       <div class="work-card reveal">
+        <div class="work-tag">Autonomy</div>
+        <div class="work-title">Multi-Agent Coordination Studies</div>
+        <p class="work-desc">Simulation-based evaluation of decentralized coordination and task-allocation strategies for teams of autonomous agents — modeling how coordination performance scales with team size, sensing quality, and problem geometry.</p>
+        <ul class="work-specs">
+          <li>Decentralized task-allocation and assignment formulations</li>
+          <li>Agent-based simulation with quantified performance modeling</li>
+          <li>Edge-compute feasibility analysis for onboard autonomy</li>
+        </ul>
+      </div>
+
+      <div class="work-card reveal" style="transition-delay: 0.1s;">
         <div class="work-tag">Instrumentation</div>
         <div class="work-title">Research-Grade EIS Potentiostat</div>
         <p class="work-desc">Design and documentation of a research-grade electrochemical impedance spectroscopy potentiostat: full analog front-end architecture, excitation and measurement chain, and signal-path design for low-noise impedance measurement.</p>
@@ -642,7 +671,7 @@
         </ul>
       </div>
 
-      <div class="work-card reveal" style="transition-delay: 0.1s;">
+      <div class="work-card reveal" style="transition-delay: 0.2s;">
         <div class="work-tag">Electrokinetics</div>
         <div class="work-title">Electroosmotic Pump Hardware</div>
         <p class="work-desc">Development of electroosmotic pump (EOP) hardware for electrokinetic fluid handling — solid-state pumping with no moving parts, applicable to microfluidics, thermal management, and compact fluid-delivery systems.</p>
@@ -654,10 +683,6 @@
       </div>
 
     </div>
-
-    <div class="work-pursuit reveal">
-      <strong>Current pursuit:</strong> Army SBIR Phase I proposal in decentralized collaborative autonomy for counter-UAS applications — multi-agent coordination under communications-denied conditions.
-    </div>
   </section>
 
   <!-- ─── Engage ─── -->
@@ -668,6 +693,10 @@
     <div class="engage-grid">
 
       <div class="deliver-list reveal">
+        <div class="deliver-item">
+          <div class="deliver-name">Autonomy &amp; Coordination Studies</div>
+          <div class="deliver-detail">Simulation-based evaluation of multi-agent coordination and task-allocation strategies, with quantified performance analysis and trade studies.</div>
+        </div>
         <div class="deliver-item">
           <div class="deliver-name">Electronics Design Packages</div>
           <div class="deliver-detail">KiCad source, Gerbers, BOM, and assembly documentation — schematic through layout, with design rationale.</div>
@@ -716,13 +745,13 @@
 
       <div class="reveal">
         <div class="company-statement">
-          <p>Icarus Dynamics LLC is an engineering R&amp;D firm in Bryan, Texas, focused on applied research and prototype development at the boundary between precision sensing and fielded platforms.</p>
-          <p>We bridge disciplines that are usually bought separately: the electrochemical sensing front-end and the embedded control layer that carries it. That combination — instrumentation rigor plus platform integration — is the firm's core differentiator.</p>
+          <p>Icarus Dynamics LLC is an engineering R&amp;D firm in Bryan, Texas, focused on applied research and prototype development at the boundary between autonomy, embedded systems, and fielded platforms.</p>
+          <p>We work across layers that are usually bought separately: the autonomy and coordination that direct a system, the embedded control that runs it, and the precision sensing front-end that feeds it. That combination — coordination and instrumentation rigor plus platform integration — is the firm's core differentiator.</p>
         </div>
         <div class="principal">
           <div class="principal-name">Bradley Brewington</div>
           <div class="principal-role">Principal Engineer</div>
-          <p class="principal-bio">Texas A&amp;M mechatronics engineering background. Hands-on across the full digital thread: precision analog design, embedded firmware, PCB layout, CAD, and additive fabrication. Every project is principal-led.</p>
+          <p class="principal-bio">Texas A&amp;M mechatronics engineering background. Hands-on across the full digital thread: autonomy and control algorithms, precision analog design, embedded firmware, PCB layout, CAD, and additive fabrication. Every project is principal-led.</p>
         </div>
       </div>
 
@@ -764,7 +793,10 @@
 
   <!-- ─── Footer ─── -->
   <footer>
-    <div class="footer-copy">&copy; 2026 Icarus Dynamics LLC. All rights reserved.</div>
+    <div class="footer-brand">
+      <img class="footer-mark" src="assets/logo-mark.png" alt="Icarus Dynamics" width="21" height="26" />
+      <span class="footer-copy">&copy; 2026 Icarus Dynamics LLC. All rights reserved.</span>
+    </div>
     <div class="footer-ids">
       <span><b>UEI</b>YN8GEFDBFPG8</span>
       <span><b>CAGE</b>20G03</span>
