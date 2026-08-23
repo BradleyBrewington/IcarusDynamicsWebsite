@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selected Applied R&amp;D — Icarus Dynamics</title>
+<meta name="description" content="Selected applied R&D from Icarus Dynamics: precision electrochemical instrumentation, electrokinetic pump hardware, embedded electronics and PCB design, and rapid hardware prototyping.">
+<link rel="canonical" href="https://icarusdynamicsllc.com/applied-rd.html">
+<meta property="og:title" content="Selected Applied R&amp;D · Icarus Dynamics">
+<meta property="og:description" content="Precision instrumentation, embedded electronics, and rapid hardware prototyping — the applied-engineering practice of Icarus Dynamics.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://icarusdynamicsllc.com/applied-rd.html">
+<meta property="og:image" content="https://icarusdynamicsllc.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Selected Applied R&amp;D · Icarus Dynamics">
+<meta name="twitter:description" content="Precision instrumentation, embedded electronics, and rapid hardware prototyping — the applied-engineering practice of Icarus Dynamics.">
+<meta name="twitter:image" content="https://icarusdynamicsllc.com/assets/og-image.png">
+<meta name="color-scheme" content="only light">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+  :root {
+    color-scheme: only light;
+    --paper: #f8f7f3;
+    --paper-deep: #efede8;
+    --ink: #1c1a17;
+    --ink-soft: #4a463f;
+    --ink-faint: #8a8578;
+    --hair: #1c1a17;
+    --rule-soft: #d8d4c9;
+    --accent: #1f3a5f;
+    --accent-deep: #16293f;
+    --sans: "Helvetica Neue", Helvetica, Arial, "Segoe UI", system-ui, sans-serif;
+    --serif: "Charter", "Bitstream Charter", Georgia, "Times New Roman", serif;
+    --mono: "Consolas", "SF Mono", "Cascadia Mono", Menlo, "Liberation Mono", monospace;
+    --gutter: 24px;
+    --maxw: 1280px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+
+  body {
+    font-family: var(--serif);
+    color: var(--ink);
+    background: var(--paper);
+    font-size: 17px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: rgba(31, 58, 95, 0.18); }
+
+  a { color: inherit; }
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0.5rem 1rem;
+    z-index: 100;
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+  .skip-link:focus { left: 8px; top: 8px; }
+
+  .wrap {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+  }
+
+  /* 12-column grid scaffold */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--gutter);
+  }
+
+  /* ---------- Section labels: number + tracked caps + rule ---------- */
+  .label {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .label .idx {
+    font-family: var(--mono);
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--accent);
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--hair);
+    margin-bottom: 48px;
+  }
+  .section-head .rule-accent {
+    width: 40px;
+    height: 3px;
+    background: var(--accent);
+    align-self: center;
+    flex: 0 0 auto;
+  }
+  @media (max-width: 768px) {
+    .section-head { margin-bottom: 32px; }
+  }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    border-bottom: 1px solid var(--hair);
+    background: var(--paper);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 72px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .lockup {
+    text-decoration: none;
+    display: block;
+    line-height: 1.1;
+  }
+  .lockup .word {
+    font-family: var(--sans);
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    display: block;
+  }
+  .lockup .desc {
+    display: block;
+    font-family: var(--sans);
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-top: 3px;
+    white-space: nowrap;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--sans);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border-bottom: 2px solid transparent;
+    padding-bottom: 2px;
+  }
+  .nav-links a:hover { border-bottom-color: var(--accent); }
+
+  /* ---------- Buttons: sharp rectangles, ink-navy ---------- */
+  .btn {
+    display: inline-block;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--accent);
+    padding: 13px 22px;
+    background: var(--accent);
+    color: var(--paper);
+    cursor: pointer;
+    border-radius: 0;
+    transition: background 120ms linear, color 120ms linear, border-color 120ms linear;
+  }
+  .btn:hover { background: var(--accent-deep); border-color: var(--accent-deep); color: var(--paper); }
+  .btn--ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .btn--ghost:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  @media (max-width: 860px) {
+    .nav-links { display: none; }
+  }
+  @media (max-width: 480px) {
+    .nav-inner { gap: 12px; min-height: 60px; }
+    .nav-inner > .btn { font-size: 11px; padding: 10px 12px; letter-spacing: 0.03em; }
+    .lockup .word { font-size: 15.5px; }
+    .lockup .desc { font-size: 8.5px; letter-spacing: 0.22em; }
+  }
+
+  /* ---------- Sections: differentiated bands ---------- */
+  section { border-top: 1px solid var(--hair); }
+  section.hero { border-top: 0; }
+  .section-pad { padding-top: 88px; padding-bottom: 96px; }
+  @media (max-width: 768px) {
+    .section-pad { padding-top: 56px; padding-bottom: 64px; }
+  }
+  .alt { background: var(--paper-deep); }
+
+  /* ---------- Page hero (static — no figure) ---------- */
+  .page-hero {
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+  @media (max-width: 768px) {
+    .page-hero { padding-top: 48px; padding-bottom: 48px; }
+  }
+
+  .eyebrow {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 34px;
+    color: var(--ink);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 34px;
+    height: 3px;
+    background: var(--accent);
+    display: inline-block;
+    flex: 0 0 auto;
+  }
+
+  h1.display {
+    font-family: var(--sans);
+    font-size: clamp(38px, 5.6vw, 76px);
+    line-height: 1.0;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    max-width: 18ch;
+    margin-bottom: 34px;
+    text-wrap: balance;
+  }
+
+  .hero-sub {
+    font-family: var(--serif);
+    font-size: clamp(17px, 1.5vw, 20px);
+    line-height: 1.62;
+    max-width: 58ch;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- Flagship entries ---------- */
+  .flagship { border-top: 2px solid var(--hair); padding-top: 26px; }
+  .flagship + .flagship { margin-top: 56px; }
+  .flag-cols { row-gap: 32px; }
+  .flag-main { grid-column: 1 / span 6; }
+  .flag-side { grid-column: 8 / span 5; }
+  @media (max-width: 960px) {
+    .flag-main, .flag-side { grid-column: 1 / -1; }
+  }
+  .flagship h3 {
+    font-family: var(--sans);
+    font-size: clamp(24px, 2.6vw, 34px);
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 18px;
+    max-width: 20ch;
+  }
+  .flagship .flag-no {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 22px;
+  }
+  .flag-main p { max-width: 54ch; color: var(--ink); }
+
+  .subhead {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  /* Spec lists: timetable rhythm — 2px head rule, 1px row rules */
+  ul.spec-list {
+    list-style: none;
+    border-top: 2px solid var(--hair);
+    font-size: 15px;
+  }
+  ul.spec-list li {
+    display: flex;
+    gap: 16px;
+    align-items: baseline;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--rule-soft);
+    font-family: var(--serif);
+    line-height: 1.5;
+  }
+  ul.spec-list li:last-child { border-bottom: 1px solid var(--hair); }
+  ul.spec-list li::before {
+    content: "▪";
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    flex: 0 0 auto;
+    transform: translateY(-1px);
+  }
+
+  /* ---------- Compact capability grid (reuses pillar pattern) ---------- */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--hair);
+    border-right: 0;
+  }
+  .pillar {
+    border-right: 1px solid var(--hair);
+    padding: 32px 28px 40px;
+    background: var(--paper);
+  }
+  .pillar .num {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 40px;
+  }
+  .pillar h3 {
+    font-family: var(--sans);
+    font-size: clamp(20px, 1.8vw, 24px);
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+    max-width: 16ch;
+  }
+  .pillar p {
+    font-family: var(--serif);
+    font-size: 15.5px;
+    line-height: 1.62;
+    max-width: 36ch;
+    color: var(--ink-soft);
+  }
+  @media (max-width: 860px) {
+    .pillars { grid-template-columns: 1fr; border-right: 1px solid var(--hair); border-bottom: 0; }
+    .pillar { border-right: 0; border-bottom: 1px solid var(--hair); }
+    .pillar .num { margin-bottom: 20px; }
+  }
+
+  /* ---------- Deliverables ---------- */
+  .deliv-cols { row-gap: 48px; }
+  .deliv-copy { grid-column: 1 / span 5; }
+  .deliv-list { grid-column: 7 / span 6; }
+  @media (max-width: 960px) {
+    .deliv-copy, .deliv-list { grid-column: 1 / -1; }
+  }
+  h2.display {
+    font-family: var(--sans);
+    font-size: clamp(30px, 3.8vw, 52px);
+    line-height: 1.0;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 26px;
+    max-width: 14ch;
+    text-wrap: balance;
+  }
+
+  /* ---------- Closing links ---------- */
+  .page-close {
+    margin-top: 72px;
+    border-top: 1px solid var(--hair);
+    padding-top: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px 28px;
+  }
+  @media (max-width: 768px) {
+    .page-close { margin-top: 48px; }
+  }
+  .back-link {
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 2px;
+  }
+  .back-link:hover { color: var(--accent); }
+
+  /* ---------- Footer ---------- */
+  footer {
+    border-top: 2px solid var(--hair);
+    background: var(--paper);
+  }
+  .foot-inner {
+    padding-top: 44px;
+    padding-bottom: 52px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 32px;
+    align-items: flex-end;
+  }
+  .foot-meta {
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 2;
+    color: var(--ink-soft);
+  }
+  .foot-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 26px;
+    list-style: none;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .foot-links a { text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  .foot-links a:hover { color: var(--accent); }
+  .foot-links .current {
+    color: var(--ink-faint);
+    border-bottom: 2px solid transparent;
+    padding-bottom: 2px;
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ================= NAV ================= -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="lockup" href="index.html" aria-label="Icarus Dynamics — Resilient Autonomy Systems — home">
+      <span class="word">ICARUS&nbsp;DYNAMICS</span>
+      <span class="desc">Resilient Autonomy Systems</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="index.html#thesis">Thesis</a></li>
+        <li><a href="index.html#rd">Current R&amp;D</a></li>
+        <li><a href="index.html#capabilities">Capabilities</a></li>
+        <li><a href="index.html#company">Company</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="index.html#contact">Start a Conversation</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= PAGE HERO ================= -->
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <div class="wrap page-hero">
+    <p class="eyebrow">Selected Applied R&amp;D</p>
+    <h1 class="display" id="hero-h">Instrumentation, electronics, and hardware prototyping.</h1>
+    <p class="hero-sub">Alongside its autonomy research, Icarus Dynamics maintains a working applied-engineering practice &mdash; precision instrumentation, embedded electronics, and rapid hardware prototyping &mdash; available for task-order-scale engagements.</p>
+  </div>
+</section>
+
+<!-- ================= FLAGSHIP WORK ================= -->
+<section id="featured" class="section-pad alt" aria-labelledby="feat-l">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="label" id="feat-l"><span class="idx">01</span>Featured Work</span>
+      <span class="rule-accent" aria-hidden="true"></span>
+    </div>
+
+    <article class="flagship">
+      <span class="flag-no">1.1</span>
+      <div class="grid flag-cols">
+        <div class="flag-main">
+          <h3>Research-Grade EIS Potentiostat</h3>
+          <p>Design and documentation of a research-grade electrochemical impedance spectroscopy potentiostat: full analog front-end architecture, excitation and measurement chain, and signal-path design for low-noise impedance measurement.</p>
+        </div>
+        <div class="flag-side">
+          <h4 class="subhead">What was built</h4>
+          <ul class="spec-list">
+            <li>Analog front-end designed and documented down to the noise budget</li>
+            <li>Component-level IC selection rationale for the full measurement chain</li>
+            <li>KiCad schematic capture and PCB layout</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="flagship">
+      <span class="flag-no">1.2</span>
+      <div class="grid flag-cols">
+        <div class="flag-main">
+          <h3>Electroosmotic Pump Hardware</h3>
+          <p>Development of electroosmotic pump (EOP) hardware for electrokinetic fluid handling &mdash; solid-state pumping with no moving parts, applicable to microfluidics, thermal management, and compact fluid-delivery systems.</p>
+        </div>
+        <div class="flag-side">
+          <h4 class="subhead">What was built</h4>
+          <ul class="spec-list">
+            <li>Pump hardware developed for electrokinetic fluid handling</li>
+            <li>Supporting drive electronics and integration</li>
+            <li>3D-printed test fixtures and enclosures produced in-house</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ================= FURTHER CAPABILITIES ================= -->
+<section id="capability-areas" class="section-pad" aria-labelledby="cap-l">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="label" id="cap-l"><span class="idx">02</span>Further Capabilities</span>
+      <span class="rule-accent" aria-hidden="true"></span>
+    </div>
+    <div class="pillars">
+      <article class="pillar">
+        <span class="num">2.1</span>
+        <h3>Embedded Systems &amp; PCB Design</h3>
+        <p>KiCad schematic capture and layout, microcontroller firmware, and precision analog front-ends &mdash; full design packages with source, Gerbers, and BOM.</p>
+      </article>
+      <article class="pillar">
+        <span class="num">2.2</span>
+        <h3>Additive Manufacturing &amp; Rapid Prototyping</h3>
+        <p>Functional fixtures, enclosures, and mechanism prototypes &mdash; an integrated design-build workflow from CAD to physical hardware in-house.</p>
+      </article>
+      <article class="pillar">
+        <span class="num">2.3</span>
+        <h3>Soft Robotics &amp; Compliant Mechanisms</h3>
+        <p>Compliant mechanism design for unconventional actuation, developed alongside the electrokinetics work above.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DELIVERABLES ================= -->
+<section id="deliverables" class="section-pad alt" aria-labelledby="del-l">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="label" id="del-l"><span class="idx">03</span>Deliverables</span>
+      <span class="rule-accent" aria-hidden="true"></span>
+    </div>
+    <div class="grid deliv-cols">
+      <div class="deliv-copy">
+        <h2 class="display">What an engagement produces.</h2>
+      </div>
+      <div class="deliv-list">
+        <ul class="spec-list">
+          <li>Electronics design packages (KiCad source, Gerbers, BOM, assembly docs)</li>
+          <li>Embedded firmware with source and interface documentation</li>
+          <li>Test reports with measured data and noise-budget analysis</li>
+          <li>Fixtures, enclosures, and mechanisms with native CAD and STEP files</li>
+          <li>Sensor payload integration with interface control documentation</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="page-close">
+      <a class="back-link" href="index.html">&larr; Back to Resilient Autonomy</a>
+      <a class="btn" href="index.html#contact">Start a Conversation</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap foot-inner">
+    <div>
+      <a class="lockup" href="index.html" style="margin-bottom:18px; display:block;" aria-label="Icarus Dynamics — home">
+        <span class="word">ICARUS&nbsp;DYNAMICS</span>
+        <span class="desc">Resilient Autonomy Systems</span>
+      </a>
+      <p class="foot-meta">&copy; 2026 Icarus Dynamics LLC &middot; UEI YN8GEFDBFPG8 &middot; CAGE 20G03 &middot; SAM Active</p>
+    </div>
+    <ul class="foot-links">
+      <li><span class="current" aria-current="page">Applied R&amp;D</span></li>
+      <li><a href="Icarus_Dynamics_Capability_Statement.pdf">Capability Statement (PDF)</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

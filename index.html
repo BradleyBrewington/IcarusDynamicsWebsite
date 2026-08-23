@@ -1,830 +1,1363 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Icarus Dynamics LLC — Mechatronics R&D: autonomous and multi-agent systems, embedded systems and PCB design, precision instrumentation, and sensor-to-platform integration for unmanned systems. Bryan, TX. CAGE 20G03." />
-  <meta property="og:title" content="Icarus Dynamics LLC — Autonomous &amp; Unmanned Systems R&amp;D" />
-  <meta property="og:description" content="Autonomy, embedded control, and precision instrumentation for unmanned systems. Mechatronics R&D in Bryan, TX." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://icarusdynamicsllc.com" />
-  <meta property="og:image" content="https://icarusdynamicsllc.com/assets/og-image.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://icarusdynamicsllc.com/assets/og-image.png" />
-  <title>Icarus Dynamics LLC — Autonomous Systems · Precision Instrumentation · Unmanned Systems R&amp;D</title>
-  <link rel="icon" type="image/png" href="assets/favicon.png" />
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Icarus Dynamics — Resilient Autonomy Systems</title>
+<meta name="description" content="Icarus Dynamics develops resilient autonomy for distributed unmanned systems operating through degraded communications and incomplete information. U.S. defense autonomy R&D.">
+<link rel="canonical" href="https://icarusdynamicsllc.com/">
+<meta property="og:title" content="Icarus Dynamics · Resilient Autonomy Systems">
+<meta property="og:description" content="Decentralized autonomy research, rigorous simulation, and embedded-systems engineering for contested environments.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://icarusdynamicsllc.com">
+<meta property="og:image" content="https://icarusdynamicsllc.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Icarus Dynamics · Resilient Autonomy Systems">
+<meta name="twitter:description" content="Decentralized autonomy research, rigorous simulation, and embedded-systems engineering for contested environments.">
+<meta name="twitter:image" content="https://icarusdynamicsllc.com/assets/og-image.png">
+<meta name="color-scheme" content="only light">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Icarus Dynamics LLC",
+  "alternateName": "Icarus Dynamics — Resilient Autonomy Systems",
+  "url": "https://icarusdynamicsllc.com",
+  "logo": "https://icarusdynamicsllc.com/assets/logo-mark.png",
+  "email": "bradbrewington@icarusdynamicsllc.com",
+  "telephone": "+1-703-508-1060",
+  "areaServed": "United States"
+}
+</script>
+<style>
+  :root {
+    color-scheme: only light;
+    --paper: #f8f7f3;
+    --paper-deep: #efede8;
+    --ink: #1c1a17;
+    --ink-soft: #4a463f;
+    --ink-faint: #8a8578;
+    --hair: #1c1a17;
+    --rule-soft: #d8d4c9;
+    --accent: #1f3a5f;
+    --accent-deep: #16293f;
+    --sans: "Helvetica Neue", Helvetica, Arial, "Segoe UI", system-ui, sans-serif;
+    --serif: "Charter", "Bitstream Charter", Georgia, "Times New Roman", serif;
+    --mono: "Consolas", "SF Mono", "Cascadia Mono", Menlo, "Liberation Mono", monospace;
+    --gutter: 24px;
+    --maxw: 1280px;
+  }
 
-    :root {
-      --bg:         #0a0a0f;
-      --bg-surface: #10101a;
-      --bg-card:    #13131f;
-      --border:     rgba(255,255,255,0.07);
-      --text:       #e8e8ee;
-      --text-muted: #7a7a8c;
-      --accent:     #4a90d9;
-      --accent-dim: rgba(74,144,217,0.15);
-      --font:       'Inter', system-ui, -apple-system, sans-serif;
-      --mono:       'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
-    }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
 
-    html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
 
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: var(--font);
-      font-size: 16px;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
+  body {
+    font-family: var(--serif);
+    color: var(--ink);
+    background: var(--paper);
+    font-size: 17px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
 
-    a { color: inherit; text-decoration: none; }
+  ::selection { background: rgba(31, 58, 95, 0.18); }
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.55s ease, transform 0.55s ease;
-    }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
+  a { color: inherit; }
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
 
-    /* ─── Nav ─── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 6vw;
-      height: 64px;
-      background: rgba(10,10,15,0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0.5rem 1rem;
+    z-index: 100;
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+  .skip-link:focus { left: 8px; top: 8px; }
 
-    .nav-logo {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #fff;
-    }
-    .nav-logo span { color: var(--accent); }
-    .nav-mark { height: 36px; width: auto; display: block; }
-    @media (max-width: 400px) { .nav-wordmark { display: none; } }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
 
-    .nav-links {
-      display: flex;
-      gap: 2.2rem;
-      list-style: none;
-      align-items: center;
-    }
+  .wrap {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+  }
 
-    .nav-links a {
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--text); }
+  /* 12-column grid scaffold */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--gutter);
+  }
 
-    .nav-cta {
-      padding: 0.45rem 1rem;
-      border: 1px solid var(--accent);
-      color: var(--accent) !important;
-      transition: background 0.2s, color 0.2s;
-    }
-    .nav-cta:hover { background: var(--accent); color: #fff !important; }
+  /* ---------- Section labels: number + tracked caps + rule ---------- */
+  .label {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .label .idx {
+    font-family: var(--mono);
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--accent);
+  }
 
-    /* ─── Hero ─── */
-    #hero {
-      position: relative;
-      min-height: 92svh;
-      display: flex;
-      align-items: center;
-      padding: 8rem 6vw 4rem;
-      overflow: hidden;
-    }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--hair);
+    margin-bottom: 48px;
+  }
+  .section-head .rule-accent {
+    width: 40px;
+    height: 3px;
+    background: var(--accent);
+    align-self: center;
+    flex: 0 0 auto;
+  }
+  @media (max-width: 768px) {
+    .section-head { margin-bottom: 32px; }
+  }
 
-    .hero-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+  /* ---------- Nav ---------- */
+  .nav {
+    border-bottom: 1px solid var(--hair);
+    background: var(--paper);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 72px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .lockup {
+    text-decoration: none;
+    display: block;
+    line-height: 1.1;
+  }
+  .lockup .word {
+    font-family: var(--sans);
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    display: block;
+  }
+  .lockup .desc {
+    display: block;
+    font-family: var(--sans);
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-top: 3px;
+    white-space: nowrap;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--sans);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border-bottom: 2px solid transparent;
+    padding-bottom: 2px;
+  }
+  .nav-links a:hover { border-bottom-color: var(--accent); }
 
-    .hero-logo {
-      position: absolute;
-      z-index: 0;
-      right: 5vw;
-      top: 50%;
-      transform: translateY(-50%);
-      height: min(60vh, 520px);
-      width: auto;
-      opacity: 0.92;
-      pointer-events: none;
-      filter: drop-shadow(0 0 46px rgba(74,144,217,0.18));
-    }
-    @media (max-width: 1080px) {
-      .hero-logo { right: -8vw; height: 74vh; opacity: 0.07; filter: none; }
-    }
+  /* ---------- Buttons: sharp rectangles, ink-navy ---------- */
+  .btn {
+    display: inline-block;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--accent);
+    padding: 13px 22px;
+    background: var(--accent);
+    color: var(--paper);
+    cursor: pointer;
+    border-radius: 0;
+    transition: background 120ms linear, color 120ms linear, border-color 120ms linear;
+  }
+  .btn:hover { background: var(--accent-deep); border-color: var(--accent-deep); color: var(--paper); }
+  .btn--ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .btn--ghost:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 
-    .hero-content { position: relative; z-index: 1; max-width: 760px; }
+  @media (max-width: 860px) {
+    .nav-links { display: none; }
+  }
+  @media (max-width: 480px) {
+    .nav-inner { gap: 12px; min-height: 60px; }
+    .nav-inner > .btn { font-size: 11px; padding: 10px 12px; letter-spacing: 0.03em; }
+    .lockup .word { font-size: 15.5px; }
+    .lockup .desc { font-size: 8.5px; letter-spacing: 0.22em; }
+  }
 
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 2rem;
-    }
-    .hero-eyebrow::before {
-      content: '';
-      display: block;
-      width: 28px;
-      height: 1px;
-      background: var(--accent);
-    }
+  /* ---------- Sections: differentiated bands ---------- */
+  section { border-top: 1px solid var(--hair); }
+  section.hero { border-top: 0; }
+  .section-pad { padding-top: 88px; padding-bottom: 96px; }
+  @media (max-width: 768px) {
+    .section-pad { padding-top: 56px; padding-bottom: 64px; }
+  }
+  .alt { background: var(--paper-deep); }
 
-    h1 {
-      font-size: clamp(2rem, 4.6vw, 3.5rem);
-      font-weight: 700;
-      line-height: 1.12;
-      letter-spacing: -0.02em;
-      color: #fff;
-      margin-bottom: 1.5rem;
-    }
-    h1 .accent { color: var(--accent); }
+  /* ---------- Hero ---------- */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--gutter);
+    row-gap: 48px;
+    align-items: start;
+    padding-top: 72px;
+    padding-bottom: 64px;
+  }
+  .hero-copy { grid-column: 1 / span 7; }
+  .hero-fig  { grid-column: 8 / span 5; }
+  @media (max-width: 960px) {
+    .hero-copy { grid-column: 1 / -1; }
+    .hero-fig  { grid-column: 1 / -1; max-width: 560px; }
+    .hero-grid { padding-top: 48px; padding-bottom: 48px; }
+  }
 
-    .hero-sub {
-      font-size: clamp(1rem, 1.6vw, 1.15rem);
-      font-weight: 300;
-      color: var(--text-muted);
-      max-width: 560px;
-      line-height: 1.7;
-      margin-bottom: 2.6rem;
-    }
+  .eyebrow {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 34px;
+    color: var(--ink);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 34px;
+    height: 3px;
+    background: var(--accent);
+    display: inline-block;
+    flex: 0 0 auto;
+  }
 
-    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  h1.display {
+    font-family: var(--sans);
+    font-size: clamp(42px, 7vw, 92px);
+    line-height: 0.98;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    max-width: 14ch;
+    margin-bottom: 34px;
+    text-wrap: balance;
+  }
 
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.85rem 1.8rem;
-      background: var(--accent);
-      color: #fff;
-      font-family: var(--font);
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      border: none;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.15s;
-    }
-    .btn-primary:hover { background: #5fa0e6; transform: translateY(-1px); }
-    .btn-primary svg { transition: transform 0.2s; }
-    .btn-primary:hover svg { transform: translateX(3px); }
+  .hero-sub {
+    font-family: var(--serif);
+    font-size: clamp(17px, 1.5vw, 20px);
+    line-height: 1.62;
+    max-width: 54ch;
+    margin-bottom: 40px;
+    color: var(--ink-soft);
+  }
 
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.85rem 1.8rem;
-      background: transparent;
-      color: var(--text);
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      border: 1px solid var(--border);
-      cursor: pointer;
-      transition: border-color 0.2s, color 0.2s;
-    }
-    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 56px; }
 
-    /* Hero identifier strip */
-    .hero-ids {
-      margin-top: 3.2rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem 2rem;
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      letter-spacing: 0.04em;
-    }
-    .hero-ids span b {
-      color: rgba(255,255,255,0.35);
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      margin-right: 0.45em;
-    }
+  .id-strip {
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.9;
+    letter-spacing: 0.02em;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--hair);
+    padding-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+  }
+  .id-strip span { white-space: nowrap; }
 
-    /* ─── Section Base ─── */
-    section { padding: 7rem 6vw; }
+  /* ---------- Contained figures ---------- */
+  .fig {
+    border: 1px solid var(--hair);
+    background: var(--paper);
+  }
+  .alt .fig { background: var(--paper-deep); }
+  .fig-canvas-holder { position: relative; }
+  .fig-canvas-holder.sq    { aspect-ratio: 4 / 3.4; }
+  .fig-canvas-holder.strip { aspect-ratio: 1000 / 180; }
+  .fig canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .fig-caption {
+    border-top: 1px solid var(--hair);
+    padding: 12px 16px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    display: flex;
+    gap: 14px;
+  }
+  .fig-caption .fig-no { color: var(--ink); font-weight: 700; white-space: nowrap; }
 
-    .section-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 3rem;
-    }
-    .section-label::before {
-      content: '';
-      display: block;
-      width: 24px;
-      height: 1px;
-      background: var(--accent);
-    }
+  /* ---------- Thesis ---------- */
+  .thesis-body { grid-column: 3 / span 9; }
+  @media (max-width: 960px) { .thesis-body { grid-column: 1 / -1; } }
+  .thesis-body p.lede {
+    font-family: var(--serif);
+    font-size: clamp(21px, 2.5vw, 31px);
+    line-height: 1.42;
+    letter-spacing: -0.005em;
+    max-width: 38ch;
+    margin-bottom: 40px;
+  }
+  .thesis-motto {
+    font-family: var(--sans);
+    font-size: clamp(26px, 3.4vw, 44px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    border-left: 5px solid var(--accent);
+    padding-left: 24px;
+  }
 
-    .section-intro {
-      max-width: 640px;
-      font-size: clamp(1.05rem, 1.5vw, 1.2rem);
-      font-weight: 300;
-      line-height: 1.75;
-      color: var(--text);
-      margin: -1.5rem 0 3rem;
-    }
+  /* ---------- Current R&D ---------- */
+  .rd-title {
+    font-family: var(--sans);
+    font-size: clamp(28px, 3.6vw, 48px);
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    max-width: 22ch;
+    margin-bottom: 28px;
+  }
+  .rd-cols { row-gap: 48px; }
+  .rd-main { grid-column: 1 / span 6; }
+  .rd-side { grid-column: 8 / span 5; }
+  @media (max-width: 960px) {
+    .rd-main, .rd-side { grid-column: 1 / -1; }
+  }
+  .rd-main p { max-width: 54ch; margin-bottom: 26px; color: var(--ink); }
+  .status-line {
+    border: 1px solid var(--hair);
+    padding: 18px 20px;
+    font-size: 15px;
+    line-height: 1.6;
+    background: var(--paper);
+  }
+  .status-line .k {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 8px;
+    color: var(--accent);
+  }
 
-    /* ─── Capabilities ─── */
-    #capabilities { border-top: 1px solid var(--border); }
+  .subhead {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
 
-    .cap-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5px;
-      background: var(--border);
-    }
+  /* Timetable tables: 2px head rule, 1px row rules */
+  table.timetable {
+    width: 100%;
+    border-collapse: collapse;
+    border-top: 2px solid var(--hair);
+    font-size: 15px;
+  }
+  table.timetable th,
+  table.timetable td {
+    text-align: left;
+    vertical-align: top;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  table.timetable tr:last-child th,
+  table.timetable tr:last-child td { border-bottom: 1px solid var(--hair); }
+  table.timetable th {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding-right: 24px;
+    width: 34%;
+  }
+  table.timetable td { font-family: var(--serif); line-height: 1.5; }
+  table.timetable.facts td {
+    font-family: var(--mono);
+    font-size: 13.5px;
+    font-variant-numeric: tabular-nums;
+  }
 
-    .cap-card {
-      background: var(--bg-card);
-      padding: 2.6rem 2.2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.1rem;
-    }
+  .small-print {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin-top: 18px;
+    max-width: 60ch;
+  }
 
-    .cap-icon { width: 38px; height: 38px; color: var(--accent); flex-shrink: 0; }
+  /* Mid-page figure inside R&D band */
+  .rd-fig { margin-top: 64px; }
+  @media (max-width: 768px) {
+    .rd-fig { margin-top: 44px; }
+    .fig-canvas-holder.strip { aspect-ratio: 5 / 2; }
+  }
 
-    .cap-title { font-size: 1rem; font-weight: 600; color: #fff; line-height: 1.3; }
+  /* ---------- Capabilities ---------- */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--hair);
+    border-right: 0;
+  }
+  .pillar {
+    border-right: 1px solid var(--hair);
+    padding: 32px 28px 40px;
+    background: var(--paper);
+  }
+  .pillar .num {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 40px;
+  }
+  .pillar h3 {
+    font-family: var(--sans);
+    font-size: clamp(20px, 1.8vw, 24px);
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+    max-width: 14ch;
+  }
+  .pillar p {
+    font-family: var(--serif);
+    font-size: 15.5px;
+    line-height: 1.62;
+    max-width: 36ch;
+    color: var(--ink-soft);
+  }
+  @media (max-width: 860px) {
+    .pillars { grid-template-columns: 1fr; border-right: 1px solid var(--hair); border-bottom: 0; }
+    .pillar { border-right: 0; border-bottom: 1px solid var(--hair); }
+    .pillar .num { margin-bottom: 20px; }
+  }
+  .pillar-footnote {
+    margin-top: 26px;
+    font-family: var(--serif);
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    max-width: 72ch;
+  }
+  .pillar-footnote a {
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 2px solid var(--accent);
+    white-space: nowrap;
+  }
+  .pillar-footnote a:hover { color: var(--accent); }
 
-    .cap-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.65; }
+  /* ---------- Ambition ---------- */
+  .amb-cols { row-gap: 48px; align-items: center; }
+  .ambition-body { grid-column: 1 / span 6; }
+  .ambition-fig  { grid-column: 8 / span 5; }
+  @media (max-width: 960px) {
+    .ambition-body, .ambition-fig { grid-column: 1 / -1; }
+    .ambition-fig { max-width: 560px; }
+  }
+  .ambition-body p {
+    font-family: var(--serif);
+    font-size: clamp(19px, 2.1vw, 27px);
+    line-height: 1.48;
+    letter-spacing: -0.005em;
+    max-width: 44ch;
+  }
 
-    /* ─── R&D / Work ─── */
-    #work { border-top: 1px solid var(--border); }
+  /* ---------- Company ---------- */
+  .co-cols { row-gap: 48px; }
+  .co-main { grid-column: 1 / span 6; }
+  .co-side { grid-column: 8 / span 5; }
+  @media (max-width: 960px) {
+    .co-main, .co-side { grid-column: 1 / -1; }
+  }
+  .co-main > p { max-width: 54ch; margin-bottom: 30px; }
+  .principal {
+    border-top: 2px solid var(--hair);
+    padding-top: 22px;
+    margin-bottom: 30px;
+  }
+  .principal h3 {
+    font-family: var(--sans);
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+  }
+  .principal h3 .role { font-weight: 400; color: var(--ink-soft); }
+  .principal p {
+    font-family: var(--serif);
+    font-size: 15.5px;
+    line-height: 1.65;
+    max-width: 52ch;
+  }
+  .compliance {
+    border-left: 5px solid var(--accent);
+    padding-left: 20px;
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 52ch;
+  }
+  .compliance strong {
+    display: block;
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    color: var(--accent);
+  }
 
-    .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  /* ---------- Contact ---------- */
+  .contact-grid { row-gap: 48px; }
+  .contact-copy { grid-column: 1 / span 5; }
+  .contact-form { grid-column: 7 / span 6; }
+  @media (max-width: 960px) {
+    .contact-copy, .contact-form { grid-column: 1 / -1; }
+  }
+  h2.display {
+    font-family: var(--sans);
+    font-size: clamp(34px, 4.6vw, 62px);
+    line-height: 1.0;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 26px;
+    max-width: 14ch;
+    text-wrap: balance;
+  }
+  .contact-copy p { max-width: 44ch; margin-bottom: 34px; color: var(--ink-soft); }
+  .direct {
+    font-family: var(--mono);
+    font-size: 13.5px;
+    line-height: 2;
+    border-top: 1px solid var(--hair);
+    padding-top: 16px;
+    color: var(--ink);
+  }
+  .direct a { text-decoration: none; border-bottom: 1px solid var(--ink-faint); }
+  .direct a:hover { border-bottom-color: var(--accent); color: var(--accent); }
 
-    .work-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      padding: 2.6rem 2.4rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
+  form.contact {
+    border: 1px solid var(--hair);
+    background: var(--paper);
+    padding: 32px 28px 36px;
+  }
+  .field { margin-bottom: 22px; }
+  .field label {
+    display: block;
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .field input,
+  .field textarea {
+    width: 100%;
+    font-family: var(--serif);
+    font-size: 16px;
+    padding: 12px 14px;
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .field input:focus,
+  .field textarea:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: -1px;
+  }
+  .field textarea { resize: vertical; min-height: 130px; }
+  .hp-field {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+  }
 
-    .work-tag {
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-
-    .work-title { font-size: 1.15rem; font-weight: 600; color: #fff; line-height: 1.3; }
-
-    .work-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
-
-    .work-specs {
-      margin-top: 0.4rem;
-      padding-top: 1.1rem;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-    .work-specs li { list-style: none; padding-left: 1.1rem; position: relative; }
-    .work-specs li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); }
-
-    .work-pursuit {
-      margin-top: 2.2rem;
-      padding: 1.4rem 1.8rem;
-      border-left: 2px solid var(--accent);
-      background: var(--bg-surface);
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      max-width: 720px;
-    }
-    .work-pursuit strong { color: var(--text); font-weight: 500; }
-
-    /* ─── Engage ─── */
-    #engage { border-top: 1px solid var(--border); }
-
-    .engage-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 5rem; align-items: start; }
-
-    .deliver-list { display: flex; flex-direction: column; }
-
-    .deliver-item {
-      padding: 1.3rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .deliver-item:first-child { border-top: 1px solid var(--border); }
-
-    .deliver-name { font-size: 0.92rem; font-weight: 600; color: #fff; margin-bottom: 0.25rem; }
-    .deliver-detail { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; }
-
-    .engage-notes { display: flex; flex-direction: column; gap: 1.8rem; }
-
-    .engage-note h3 {
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.5rem;
-    }
-    .engage-note p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; }
-
-    /* ─── Company ─── */
-    #company { border-top: 1px solid var(--border); }
-
-    .company-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
-
-    .company-statement {
-      font-size: clamp(1.02rem, 1.4vw, 1.15rem);
-      font-weight: 300;
-      line-height: 1.75;
-      color: var(--text);
-    }
-    .company-statement p + p { margin-top: 1.2rem; }
-
-    .principal {
-      margin-top: 2.2rem;
-      padding-top: 1.8rem;
-      border-top: 1px solid var(--border);
-    }
-    .principal-name { font-size: 0.95rem; font-weight: 600; color: #fff; }
-    .principal-role { font-size: 0.78rem; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.6rem; }
-    .principal-bio { font-size: 0.86rem; color: var(--text-muted); line-height: 1.7; }
-
-    .fact-table { width: 100%; border-collapse: collapse; }
-    .fact-table td {
-      padding: 0.85rem 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.85rem;
-      vertical-align: top;
-    }
-    .fact-table tr:first-child td { border-top: 1px solid var(--border); }
-    .fact-table td:first-child {
-      color: var(--text-muted);
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      width: 38%;
-      padding-right: 1rem;
-    }
-    .fact-table td:last-child { color: var(--text); font-family: var(--mono); font-size: 0.82rem; }
-    .fact-table .naics-line { display: block; margin-bottom: 0.3rem; }
-    .fact-table .naics-line:last-child { margin-bottom: 0; }
-
-    /* ─── Contact ─── */
-    #contact { border-top: 1px solid var(--border); text-align: center; }
-
-    .contact-inner { max-width: 600px; margin: 0 auto; }
-
-    .contact-heading {
-      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
-      font-weight: 700;
-      color: #fff;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      margin-bottom: 1rem;
-    }
-
-    .contact-sub {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 2.6rem;
-      line-height: 1.6;
-    }
-
-    .contact-email {
-      display: inline-block;
-      font-size: clamp(1rem, 2vw, 1.3rem);
-      font-weight: 500;
-      color: var(--accent);
-      letter-spacing: 0.01em;
-      border-bottom: 1px solid rgba(74,144,217,0.3);
-      padding-bottom: 2px;
-      transition: border-color 0.2s, color 0.2s;
-      margin-bottom: 1.4rem;
-    }
-    .contact-email:hover { color: #5fa0e6; border-color: rgba(74,144,217,0.7); }
-
-    .contact-phone {
-      display: block;
-      font-family: var(--mono);
-      font-size: 0.95rem;
-      color: var(--text);
-      margin-bottom: 2.2rem;
-    }
-
-    .contact-meta { font-size: 0.78rem; color: var(--text-muted); line-height: 1.9; }
-    .contact-meta strong { color: var(--text); font-weight: 500; }
-
-    .contact-divider {
-      width: 1px; height: 1em;
-      background: var(--border);
-      display: inline-block;
-      margin: 0 1rem;
-      vertical-align: middle;
-    }
-
-    /* ─── Footer ─── */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 2.5rem 6vw;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .footer-brand { display: flex; align-items: center; gap: 0.7rem; }
-    .footer-mark { height: 26px; width: auto; opacity: 0.85; }
-    .footer-copy { font-size: 0.75rem; color: var(--text-muted); }
-
-    .footer-ids {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      letter-spacing: 0.03em;
-      display: flex;
-      gap: 1.6rem;
-    }
-    .footer-ids span b {
-      color: rgba(255,255,255,0.3);
-      font-size: 0.65rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-right: 0.4rem;
-      font-weight: 600;
-    }
-
-    /* ─── Responsive ─── */
-    @media (max-width: 900px) {
-      .cap-grid { grid-template-columns: 1fr; }
-      .work-grid { grid-template-columns: 1fr; }
-      .engage-grid, .company-grid { grid-template-columns: 1fr; gap: 3.5rem; }
-    }
-
-    @media (max-width: 600px) {
-      nav { padding: 0 5vw; }
-      .nav-links { gap: 1.1rem; }
-      .nav-links li:nth-child(-n+3) { display: none; }
-      section { padding: 5.5rem 5vw; }
-      footer { flex-direction: column; align-items: flex-start; padding: 2rem 5vw; }
-      .footer-ids { flex-direction: column; gap: 0.4rem; }
-    }
-  </style>
+  /* ---------- Footer ---------- */
+  footer {
+    border-top: 2px solid var(--hair);
+    background: var(--paper);
+  }
+  .foot-inner {
+    padding-top: 44px;
+    padding-bottom: 52px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 32px;
+    align-items: flex-end;
+  }
+  .foot-meta {
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 2;
+    color: var(--ink-soft);
+  }
+  .foot-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 26px;
+    list-style: none;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .foot-links a { text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  .foot-links a:hover { color: var(--accent); }
+</style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ─── Nav ─── -->
-  <nav>
-    <a class="nav-logo" href="#hero" aria-label="Icarus Dynamics — home">
-      <img class="nav-mark" src="assets/logo-mark.png" alt="Icarus Dynamics logo" width="24" height="30" />
-      <span class="nav-wordmark">Icarus <span>Dynamics</span></span>
+<!-- ================= NAV ================= -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="lockup" href="#top" aria-label="Icarus Dynamics — Resilient Autonomy Systems — home">
+      <span class="word">ICARUS&nbsp;DYNAMICS</span>
+      <span class="desc">Resilient Autonomy Systems</span>
     </a>
-    <ul class="nav-links">
-      <li><a href="#capabilities">Capabilities</a></li>
-      <li><a href="#work">R&amp;D</a></li>
-      <li><a href="#engage">Engage</a></li>
-      <li><a href="#company">Company</a></li>
-      <li><a class="nav-cta" href="Icarus_Dynamics_Capability_Statement.pdf" download>Capability Statement</a></li>
-    </ul>
-  </nav>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#thesis">Thesis</a></li>
+        <li><a href="#rd">Current R&amp;D</a></li>
+        <li><a href="#capabilities">Capabilities</a></li>
+        <li><a href="#company">Company</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="#contact">Start a Conversation</a>
+  </div>
+</header>
 
-  <!-- ─── Hero ─── -->
-  <section id="hero">
-    <svg class="hero-bg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs>
-        <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
-          <path d="M 80 0 L 0 0 0 80" fill="none" stroke="rgba(74,144,217,0.06)" stroke-width="1"/>
-        </pattern>
-        <radialGradient id="fade" cx="75%" cy="50%" r="55%">
-          <stop offset="0%" stop-color="#4a90d9" stop-opacity="0.07"/>
-          <stop offset="100%" stop-color="#0a0a0f" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-      <rect width="1440" height="900" fill="url(#grid)"/>
-      <rect width="1440" height="900" fill="url(#fade)"/>
-    </svg>
-    <img class="hero-logo" src="assets/logo-mark.png" alt="" aria-hidden="true" />
+<main id="main">
 
-    <div class="hero-content reveal">
-      <div class="hero-eyebrow">Mechatronics R&amp;D · Bryan, Texas</div>
-      <h1>Autonomy, embedded control, and precision sensing<br><span class="accent">for unmanned systems.</span></h1>
-      <p class="hero-sub">Icarus Dynamics builds the engineering layer that turns a platform into a fielded capability — the autonomy and coordination that direct it, the embedded control and power that run it, and the precision sensing front-end inside it. Not a pure integrator. Not a pure chemist.</p>
-      <div class="hero-actions">
-        <a href="Icarus_Dynamics_Capability_Statement.pdf" class="btn-primary" download>
-          Capability Statement
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M7 1V10M7 10L3 6.5M7 10L11 6.5M1.5 13H12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- ================= HERO ================= -->
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Defense Autonomy R&amp;D&nbsp;&middot;&nbsp;United States</p>
+      <h1 class="display" id="hero-h">Resilient autonomy for contested environments.</h1>
+      <p class="hero-sub">Icarus Dynamics develops and evaluates decentralized coordination approaches for unmanned teams operating under communications denial. We combine simulation, applied research, and embedded integration to move concepts toward operational platforms.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="#contact">Start a Conversation</a>
+        <a class="btn btn--ghost" href="#rd">View Current R&amp;D</a>
+      </div>
+      <p class="id-strip">
+        <span>UEI YN8GEFDBFPG8</span>
+        <span>CAGE 20G03</span>
+        <span>NAICS 541330 &middot; 541715 &middot; 334515</span>
+        <span>SAM.gov Active</span>
+      </p>
+    </div>
+
+    <figure class="hero-fig fig">
+      <div class="fig-canvas-holder sq">
+        <canvas id="fig-01" aria-hidden="true"></canvas>
+      </div>
+      <p class="visually-hidden">Animated diagram: defending platforms maintain coordinated motion and intercept incoming tracks while communication links between them degrade.</p>
+      <figcaption class="fig-caption">
+        <span class="fig-no">Fig.&nbsp;01</span>
+        <span>Coordination continuing through link loss. Illustrative choreography&nbsp;&mdash; not simulation output.</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= THESIS ================= -->
+<section id="thesis" class="section-pad" aria-labelledby="thesis-l">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="label" id="thesis-l"><span class="idx">01</span>Company Thesis</span>
+      <span class="rule-accent" aria-hidden="true"></span>
+    </div>
+    <div class="grid">
+      <div class="thesis-body">
+        <p class="lede">Most autonomous systems perform best when communications, sensing, and centralized coordination remain available. Icarus Dynamics studies the harder case: how distributed systems continue making useful decisions as those assumptions fail.</p>
+        <p class="thesis-motto">Build for the degraded case.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CURRENT R&D ================= -->
+<section id="rd" class="section-pad alt" aria-labelledby="rd-l">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="label" id="rd-l"><span class="idx">02</span>Current R&amp;D</span>
+      <span class="rule-accent" aria-hidden="true"></span>
+    </div>
+    <div class="grid rd-cols">
+      <div class="rd-main">
+        <h2 class="rd-title">Counter-swarm coordination under communications denial</h2>
+        <p>Our current research is a simulation-based, internally funded trade study of decentralized and passive coordination strategies for counter-swarm interceptors under communications denial.</p>
+        <div class="status-line">
+          <span class="k">Status</span>
+          U.S. Army Phase&nbsp;I SBIR proposal submitted August 2026 in response to Topic ARM26BX04-NV008, &ldquo;Asymmetric Collaborative Counter-Swarm.&rdquo; Pre-award.
+        </div>
+      </div>
+      <div class="rd-side">
+        <h3 class="subhead">How this work is grounded</h3>
+        <table class="timetable">
+          <tbody>
+            <tr>
+              <th scope="row">Test infrastructure</th>
+              <td>Multi-agent simulation testbed designed, built, and validated against pre-registered acceptance gates</td>
+            </tr>
+            <tr>
+              <th scope="row">Practitioner grounding</th>
+              <td>Three structured customer-discovery interviews with counter-UAS practitioners</td>
+            </tr>
+            <tr>
+              <th scope="row">Requirements analysis</th>
+              <td>Approximately 50 official Government Q&amp;A responses analyzed</td>
+            </tr>
+            <tr>
+              <th scope="row">Research foundation</th>
+              <td>50-source technical literature library</td>
+            </tr>
+            <tr>
+              <th scope="row">External expertise</th>
+              <td>Four university faculty advisors engaged under proposal-scoped, award-contingent agreements, each with a signed letter of support</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="small-print">Detailed technical information is not published and is released only to qualified parties after export-control and proprietary-information review.</p>
+      </div>
+    </div>
+
+    <figure class="fig rd-fig">
+      <div class="fig-canvas-holder strip">
+        <canvas id="fig-02" aria-hidden="true"></canvas>
+      </div>
+      <p class="visually-hidden">Animated strip chart with a moving sweep cursor: communication events thin out to nothing across a shaded denied interval while intercept events continue at a steady cadence throughout.</p>
+      <figcaption class="fig-caption">
+        <span class="fig-no">Fig.&nbsp;02</span>
+        <span>Comm events fall silent across the denied interval while intercepts continue. Illustrative choreography&nbsp;&mdash; not simulation output.</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= CAPABILITIES ================= -->
+<section id="capabilities" class="section-pad" aria-labelledby="cap-l">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="label" id="cap-l"><span class="idx">03</span>Capabilities</span>
+      <span class="rule-accent" aria-hidden="true"></span>
+    </div>
+    <div class="pillars">
+      <article class="pillar">
+        <span class="num">3.1</span>
+        <h3>Decentralized Autonomy Research</h3>
+        <p>Coordination, decision-making, and task-allocation approaches for distributed unmanned systems operating under degraded conditions.</p>
+      </article>
+      <article class="pillar">
+        <span class="num">3.2</span>
+        <h3>Simulation and Evaluation</h3>
+        <p>Agent-based simulation, trade studies, failure characterization, sensitivity analysis, and evaluation infrastructure for autonomy programs.</p>
+      </article>
+      <article class="pillar">
+        <span class="num">3.3</span>
+        <h3>Embedded and Platform Integration</h3>
+        <p>Embedded control, sensing, edge-compute analysis, and platform interfaces required to move autonomy toward physical systems.</p>
+      </article>
+    </div>
+    <p class="pillar-footnote">Selected instrumentation and hardware R&amp;D &mdash; precision electrochemical instrumentation, electrokinetic pump hardware, embedded/PCB design, additive prototyping &mdash; continues under <a href="applied-rd.html">Applied R&amp;D&nbsp;&rarr;</a></p>
+  </div>
+</section>
+
+<!-- ================= WHERE THIS GOES ================= -->
+<section id="ambition" class="section-pad alt" aria-labelledby="amb-l">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="label" id="amb-l"><span class="idx">04</span>Where This Goes</span>
+      <span class="rule-accent" aria-hidden="true"></span>
+    </div>
+    <div class="grid amb-cols">
+      <div class="ambition-body">
+        <p>Icarus Dynamics is building a hybrid defense technology company. The model: sponsored R&amp;D as the route into difficult, operator-grounded problems; the capabilities that generalize developed into reusable products and intellectual property; teaming and integration to carry them to the field.</p>
+      </div>
+      <figure class="ambition-fig fig">
+        <div style="padding: 28px 20px;">
+          <!-- Static ink diagram of the company model stated in the adjacent prose. -->
+          <svg viewBox="0 0 440 300" role="img" aria-label="Three-stage flow diagram: sponsored R and D leads to generalizable capability, which leads to fielded systems." style="display:block; width:100%; height:auto;">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" fill="#1f3a5f"></path>
+              </marker>
+            </defs>
+            <!-- stage 1 -->
+            <rect x="30" y="24" width="380" height="58" fill="none" stroke="#1c1a17" stroke-width="1.5"></rect>
+            <text x="50" y="49" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1c1a17" letter-spacing="0.5">SPONSORED R&amp;D</text>
+            <text x="50" y="69" font-family="Georgia, serif" font-size="12.5" font-style="italic" fill="#4a463f">the route into difficult, operator-grounded problems</text>
+            <!-- connector 1 -->
+            <line x1="220" y1="82" x2="220" y2="114" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#arr)"></line>
+            <!-- stage 2 -->
+            <rect x="30" y="120" width="380" height="58" fill="none" stroke="#1c1a17" stroke-width="1.5"></rect>
+            <text x="50" y="145" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1c1a17" letter-spacing="0.5">GENERALIZABLE CAPABILITY</text>
+            <text x="50" y="165" font-family="Georgia, serif" font-size="12.5" font-style="italic" fill="#4a463f">reusable products and intellectual property</text>
+            <!-- connector 2 -->
+            <line x1="220" y1="178" x2="220" y2="210" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#arr)"></line>
+            <!-- stage 3 -->
+            <rect x="30" y="216" width="380" height="58" fill="none" stroke="#1c1a17" stroke-width="1.5"></rect>
+            <text x="50" y="241" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1c1a17" letter-spacing="0.5">FIELDED SYSTEMS</text>
+            <text x="50" y="261" font-family="Georgia, serif" font-size="12.5" font-style="italic" fill="#4a463f">teaming and integration to carry them to the field</text>
           </svg>
-        </a>
-        <a href="#contact" class="btn-secondary">Contact</a>
-      </div>
-      <div class="hero-ids">
-        <span><b>UEI</b>YN8GEFDBFPG8</span>
-        <span><b>CAGE</b>20G03</span>
-        <span><b>NAICS</b>541330 · 541715 · 334515</span>
-        <span><b>SAM.gov</b>Active</span>
-      </div>
+        </div>
+        <figcaption class="fig-caption">
+          <span class="fig-no">Fig.&nbsp;03</span>
+          <span>The hybrid model, as stated at left.</span>
+        </figcaption>
+      </figure>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ─── Capabilities ─── -->
-  <section id="capabilities">
-    <div class="section-label reveal">Capabilities</div>
-
-    <div class="cap-grid">
-
-      <div class="cap-card reveal">
-        <svg class="cap-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <circle cx="20" cy="9" r="3.2" stroke="currentColor" stroke-width="1.4"/>
-          <circle cx="8" cy="30" r="3.2" stroke="currentColor" stroke-width="1.4"/>
-          <circle cx="32" cy="30" r="3.2" stroke="currentColor" stroke-width="1.4"/>
-          <circle cx="20" cy="22" r="2.4" stroke="currentColor" stroke-width="1.3"/>
-          <path d="M20 12.2L20 19.6M17.6 11L10 27.8M22.4 11L30 27.8M11 30H29M18 20.6L10.6 28M22 20.6L29.4 28" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.75"/>
-        </svg>
-        <div class="cap-title">Autonomous &amp; Multi-Agent Systems</div>
-        <p class="cap-desc">Coordination and decision-making for autonomous platforms — decentralized task allocation, multi-agent planning, and onboard (edge-AI) autonomy, evaluated in simulation before hardware.</p>
-      </div>
-
-      <div class="cap-card reveal" style="transition-delay: 0.08s;">
-        <svg class="cap-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect x="4" y="15" width="32" height="18" rx="2" stroke="currentColor" stroke-width="1.4"/>
-          <circle cx="12" cy="24" r="3" stroke="currentColor" stroke-width="1.4"/>
-          <circle cx="28" cy="24" r="3" stroke="currentColor" stroke-width="1.4"/>
-          <path d="M12 15V10M28 15V10M8 10H32" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-          <path d="M16 24H24" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-          <path d="M20 7V10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-          <circle cx="20" cy="6" r="1.5" fill="currentColor"/>
-        </svg>
-        <div class="cap-title">Unmanned / Robotic Platform Integration</div>
-        <p class="cap-desc">Sensor payload integration, embedded control, and power and data architecture for UGV and UAS platforms — carrying a sensing capability from bench to vehicle.</p>
-      </div>
-
-      <div class="cap-card reveal" style="transition-delay: 0.16s;">
-        <svg class="cap-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M4 20 H10 L13 12 L18 28 L22 16 L25 24 L28 20 H36" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="10" cy="20" r="1.5" fill="currentColor"/>
-          <circle cx="28" cy="20" r="1.5" fill="currentColor"/>
-        </svg>
-        <div class="cap-title">Precision Electrochemical Instrumentation</div>
-        <p class="cap-desc">Electrochemical impedance spectroscopy (EIS) and potentiostat design: analog front-end, excitation and measurement chain, noise budget, and IC selection rationale.</p>
-      </div>
-
-      <div class="cap-card reveal" style="transition-delay: 0.24s;">
-        <svg class="cap-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect x="8" y="8" width="24" height="24" rx="2" stroke="currentColor" stroke-width="1.4"/>
-          <rect x="15" y="15" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.4"/>
-          <path d="M13 8V4M20 8V4M27 8V4M13 36V32M20 36V32M27 36V32M8 13H4M8 20H4M8 27H4M36 13H32M36 20H32M36 27H32" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-        </svg>
-        <div class="cap-title">Embedded Systems &amp; PCB Design</div>
-        <p class="cap-desc">KiCad schematic capture and layout, microcontroller firmware, and precision analog front-ends — full design packages with source, Gerbers, and BOM.</p>
-      </div>
-
-      <div class="cap-card reveal" style="transition-delay: 0.32s;">
-        <svg class="cap-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M20 4L34 12V28L20 36L6 28V12L20 4Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
-          <path d="M20 4V20M20 20L6 12M20 20L34 12M20 20V36" stroke="currentColor" stroke-width="1.2" opacity="0.6"/>
-        </svg>
-        <div class="cap-title">Additive Manufacturing &amp; Rapid Prototyping</div>
-        <p class="cap-desc">Functional fixtures, enclosures, and mechanism prototypes — an integrated design-build workflow from CAD (Fusion 360, OpenSCAD) to physical hardware in-house.</p>
-      </div>
-
-      <div class="cap-card reveal" style="transition-delay: 0.4s;">
-        <svg class="cap-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M6 20 C6 12, 14 12, 20 16 C26 20, 34 20, 34 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/>
-          <path d="M6 30 C6 24, 13 24, 19 27 C25 30, 34 30, 34 23" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.6"/>
-          <circle cx="6" cy="20" r="2" fill="currentColor"/>
-          <circle cx="34" cy="12" r="2" fill="currentColor"/>
-        </svg>
-        <div class="cap-title">Soft Robotics &amp; Electrokinetics</div>
-        <p class="cap-desc">Compliant mechanism design and electroosmotic pump (EOP) development for electrokinetic fluid handling and unconventional actuation.</p>
-      </div>
-
+<!-- ================= COMPANY ================= -->
+<section id="company" class="section-pad" aria-labelledby="co-l">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="label" id="co-l"><span class="idx">05</span>Company</span>
+      <span class="rule-accent" aria-hidden="true"></span>
     </div>
-  </section>
-
-  <!-- ─── R&D / Work ─── -->
-  <section id="work">
-    <div class="section-label reveal">R&amp;D</div>
-    <p class="section-intro reveal">Documented, self-funded R&amp;D — hardware designed and characterized in-house, and coordination strategies evaluated in simulation.</p>
-
-    <div class="work-grid">
-
-      <div class="work-card reveal">
-        <div class="work-tag">Autonomy</div>
-        <div class="work-title">Multi-Agent Coordination Studies</div>
-        <p class="work-desc">Simulation-based evaluation of decentralized coordination and task-allocation strategies for teams of autonomous agents — modeling how coordination performance scales with team size, sensing quality, and problem geometry.</p>
-        <ul class="work-specs">
-          <li>Decentralized task-allocation and assignment formulations</li>
-          <li>Agent-based simulation with quantified performance modeling</li>
-          <li>Edge-compute feasibility analysis for onboard autonomy</li>
-        </ul>
-      </div>
-
-      <div class="work-card reveal" style="transition-delay: 0.1s;">
-        <div class="work-tag">Instrumentation</div>
-        <div class="work-title">Research-Grade EIS Potentiostat</div>
-        <p class="work-desc">Design and documentation of a research-grade electrochemical impedance spectroscopy potentiostat: full analog front-end architecture, excitation and measurement chain, and signal-path design for low-noise impedance measurement.</p>
-        <ul class="work-specs">
-          <li>Analog front-end designed and documented down to the noise budget</li>
-          <li>Component-level IC selection rationale for the full measurement chain</li>
-          <li>KiCad schematic capture and PCB layout</li>
-        </ul>
-      </div>
-
-      <div class="work-card reveal" style="transition-delay: 0.2s;">
-        <div class="work-tag">Electrokinetics</div>
-        <div class="work-title">Electroosmotic Pump Hardware</div>
-        <p class="work-desc">Development of electroosmotic pump (EOP) hardware for electrokinetic fluid handling — solid-state pumping with no moving parts, applicable to microfluidics, thermal management, and compact fluid-delivery systems.</p>
-        <ul class="work-specs">
-          <li>Pump hardware developed for electrokinetic fluid handling</li>
-          <li>Supporting drive electronics and integration</li>
-          <li>3D-printed test fixtures and enclosures produced in-house</li>
-        </ul>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ─── Engage ─── -->
-  <section id="engage">
-    <div class="section-label reveal">How We Engage</div>
-    <p class="section-intro reveal">Defined work products with complete documentation — scoped for task orders, build-to-print work, and R&amp;D subcontracts.</p>
-
-    <div class="engage-grid">
-
-      <div class="deliver-list reveal">
-        <div class="deliver-item">
-          <div class="deliver-name">Autonomy &amp; Coordination Studies</div>
-          <div class="deliver-detail">Simulation-based evaluation of multi-agent coordination and task-allocation strategies, with quantified performance analysis and trade studies.</div>
-        </div>
-        <div class="deliver-item">
-          <div class="deliver-name">Electronics Design Packages</div>
-          <div class="deliver-detail">KiCad source, Gerbers, BOM, and assembly documentation — schematic through layout, with design rationale.</div>
-        </div>
-        <div class="deliver-item">
-          <div class="deliver-name">Embedded Firmware</div>
-          <div class="deliver-detail">Microcontroller firmware delivered with source, build instructions, and interface documentation.</div>
-        </div>
-        <div class="deliver-item">
-          <div class="deliver-name">Test Reports &amp; Analysis</div>
-          <div class="deliver-detail">Bench characterization with measured data, noise-budget analysis, and component-selection rationale.</div>
-        </div>
-        <div class="deliver-item">
-          <div class="deliver-name">Fixtures, Enclosures &amp; Mechanisms</div>
-          <div class="deliver-detail">Functional 3D-printed hardware with native CAD and STEP files — from need to physical part in days.</div>
-        </div>
-        <div class="deliver-item">
-          <div class="deliver-name">Sensor Payload Integration</div>
-          <div class="deliver-detail">Payload mechanical, electrical, and data integration onto UGV/UAS platforms, with interface control documentation.</div>
-        </div>
-      </div>
-
-      <div class="engage-notes reveal" style="transition-delay: 0.1s;">
-        <div class="engage-note">
-          <h3>Capacity, Honestly</h3>
-          <p>Icarus Dynamics is a single-principal firm. We take on task-order-scale work — weeks-to-months prototyping, design packages, and test support — and pursue larger scope through teaming arrangements. You work directly with the engineer doing the work.</p>
-        </div>
-        <div class="engage-note">
-          <h3>Compliance Posture</h3>
-          <p>U.S. person, all work performed in the United States. ITAR-aware handling of technical data. Unclassified programs only. Registered and active in SAM.gov.</p>
-        </div>
-        <div class="engage-note">
-          <h3>Contract Vehicles</h3>
-          <p>SBIR / STTR (Phase I &amp; II eligible), open BAAs, subcontracts and consulting agreements with primes and research institutions, purchase orders, and micro-purchases.</p>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ─── Company ─── -->
-  <section id="company">
-    <div class="section-label reveal">Company</div>
-
-    <div class="company-grid">
-
-      <div class="reveal">
-        <div class="company-statement">
-          <p>Icarus Dynamics LLC is an engineering R&amp;D firm in Bryan, Texas, focused on applied research and prototype development at the boundary between autonomy, embedded systems, and fielded platforms.</p>
-          <p>We work across layers that are usually bought separately: the autonomy and coordination that direct a system, the embedded control that runs it, and the precision sensing front-end that feeds it. That combination — coordination and instrumentation rigor plus platform integration — is the firm's core differentiator.</p>
-        </div>
+    <div class="grid co-cols">
+      <div class="co-main">
+        <p>Icarus Dynamics LLC is a U.S. defense autonomy R&amp;D firm. The firm is single-principal by design at this stage: every engagement is scoped honestly, and you work directly with the engineer doing the work.</p>
         <div class="principal">
-          <div class="principal-name">Bradley Brewington</div>
-          <div class="principal-role">Principal Engineer</div>
-          <p class="principal-bio">Texas A&amp;M mechatronics engineering background. Hands-on across the full digital thread: autonomy and control algorithms, precision analog design, embedded firmware, PCB layout, CAD, and additive fabrication. Every project is principal-led.</p>
+          <h3>Bradley Brewington <span class="role">&mdash; Principal Engineer</span></h3>
+          <p>Texas A&amp;M mechatronics engineering background. Hands-on across the full digital thread: autonomy and coordination algorithms, simulation, embedded firmware, precision analog design, PCB layout, CAD, and additive fabrication.</p>
+        </div>
+        <div class="compliance">
+          <strong>Compliance posture</strong>
+          U.S. person; all work performed in the United States. ITAR-aware handling of technical data. Unclassified programs only. Registered and active in SAM.gov.
         </div>
       </div>
-
-      <div class="reveal" style="transition-delay: 0.1s;">
-        <table class="fact-table">
-          <tr><td>Legal Name</td><td>Icarus Dynamics LLC</td></tr>
-          <tr><td>UEI</td><td>YN8GEFDBFPG8</td></tr>
-          <tr><td>CAGE</td><td>20G03</td></tr>
-          <tr><td>NAICS</td><td>
-            <span class="naics-line">541330 — Engineering Services</span>
-            <span class="naics-line">541715 — Physical &amp; Engineering R&amp;D</span>
-            <span class="naics-line">334515 — Electricity/Signal Test Instruments</span>
-          </td></tr>
-          <tr><td>Business Type</td><td>Small Business (self-certified)</td></tr>
-          <tr><td>SAM.gov</td><td>Active</td></tr>
-          <tr><td>Facility</td><td>Bryan, TX 77802 — unclassified</td></tr>
-          <tr><td>SBIR / STTR</td><td>Eligible, Phase I &amp; II</td></tr>
+      <div class="co-side">
+        <h3 class="subhead">Registration &amp; identifiers</h3>
+        <table class="timetable facts">
+          <tbody>
+            <tr><th scope="row">Legal name</th><td>Icarus Dynamics LLC</td></tr>
+            <tr><th scope="row">UEI</th><td>YN8GEFDBFPG8</td></tr>
+            <tr><th scope="row">CAGE</th><td>20G03</td></tr>
+            <tr><th scope="row">NAICS</th><td>541330 / 541715 / 334515</td></tr>
+            <tr><th scope="row">Size</th><td>Small Business (self-certified)</td></tr>
+            <tr><th scope="row">SAM.gov</th><td>Active</td></tr>
+            <tr><th scope="row">Facility</th><td>Unclassified &mdash; United States</td></tr>
+            <tr><th scope="row">SBIR/STTR</th><td>Eligible, Phase I &amp; II</td></tr>
+          </tbody>
         </table>
       </div>
-
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ─── Contact ─── -->
-  <section id="contact">
-    <div class="contact-inner reveal">
-      <div class="section-label" style="justify-content: center; margin-bottom: 2rem;">Contact</div>
-      <h2 class="contact-heading">Work With Us</h2>
-      <p class="contact-sub">Accepting SBIR/STTR teaming, open BAA inquiries, subcontract and task-order work, and prototyping engagements. Reach the principal directly.</p>
-      <a href="mailto:bradbrewington@icarusdynamicsllc.com" class="contact-email">bradbrewington@icarusdynamicsllc.com</a>
-      <span class="contact-phone">(703) 508-1060</span>
-      <div class="contact-meta">
-        <strong>Bradley Brewington · Bryan, TX</strong>
-        <span class="contact-divider"></span>
-        SBIR / STTR &nbsp;·&nbsp; Open BAA &nbsp;·&nbsp; Prime &amp; Sub Teaming
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="section-pad alt" aria-labelledby="ct-l">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="label" id="ct-l"><span class="idx">06</span>Contact</span>
+      <span class="rule-accent" aria-hidden="true"></span>
+    </div>
+    <div class="grid contact-grid">
+      <div class="contact-copy">
+        <h2 class="display">Bring us a difficult autonomy problem.</h2>
+        <p>Icarus Dynamics is interested in Army and broader DoD research programs, prime-contractor teaming, autonomy evaluation, and platform-integration opportunities.</p>
+        <p class="direct">
+          <a href="mailto:bradbrewington@icarusdynamicsllc.com">bradbrewington@icarusdynamicsllc.com</a><br>
+          <a href="tel:+17035081060">(703) 508-1060</a>
+        </p>
+      </div>
+      <div class="contact-form">
+        <!-- TODO(Brad): replace FORM_ID_HERE with your Formspree form ID before merge -->
+        <form class="contact" action="https://formspree.io/f/FORM_ID_HERE" method="POST">
+          <div class="field">
+            <label for="f-name">Name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="f-org">Organization</label>
+            <input id="f-org" name="organization" type="text" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="f-email">Work email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="f-area">Program or technical area</label>
+            <input id="f-area" name="area" type="text">
+          </div>
+          <div class="field">
+            <label for="f-msg">Message</label>
+            <textarea id="f-msg" name="message" required></textarea>
+          </div>
+          <div class="hp-field" aria-hidden="true">
+            <label for="f-gotcha" tabindex="-1">Leave this field empty</label>
+            <input id="f-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <button class="btn" type="submit">Start a Conversation</button>
+        </form>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ─── Footer ─── -->
-  <footer>
-    <div class="footer-brand">
-      <img class="footer-mark" src="assets/logo-mark.png" alt="Icarus Dynamics" width="21" height="26" />
-      <span class="footer-copy">&copy; 2026 Icarus Dynamics LLC. All rights reserved.</span>
-    </div>
-    <div class="footer-ids">
-      <span><b>UEI</b>YN8GEFDBFPG8</span>
-      <span><b>CAGE</b>20G03</span>
-      <span><b>SAM</b>Active</span>
-    </div>
-  </footer>
+</main>
 
-  <!-- ─── Scroll-reveal JS ─── -->
-  <script>
-    (function () {
-      const els = document.querySelectorAll('.reveal');
-      if (!('IntersectionObserver' in window)) {
-        els.forEach(function (el) { el.classList.add('visible'); });
-        return;
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap foot-inner">
+    <div>
+      <a class="lockup" href="#top" style="margin-bottom:18px; display:block;" aria-label="Icarus Dynamics — back to top">
+        <span class="word">ICARUS&nbsp;DYNAMICS</span>
+        <span class="desc">Resilient Autonomy Systems</span>
+      </a>
+      <p class="foot-meta">&copy; 2026 Icarus Dynamics LLC &middot; UEI YN8GEFDBFPG8 &middot; CAGE 20G03 &middot; SAM Active</p>
+    </div>
+    <ul class="foot-links">
+      <li><a href="applied-rd.html">Applied R&amp;D</a></li>
+      <li><a href="Icarus_Dynamics_Capability_Statement.pdf">Capability Statement (PDF)</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+/* All figures are decorative scripted choreography only —
+   restrained line-work on paper, color used sparingly. */
+(function () {
+  "use strict";
+
+  var MONO = '"Consolas", "SF Mono", Menlo, monospace';
+  var reducedMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* Deterministic pseudo-random helper for stable per-element parameters. */
+  function prand(seed) {
+    var x = Math.sin(seed * 127.1 + 311.7) * 43758.5453;
+    return x - Math.floor(x);
+  }
+
+  function setupCanvas(id) {
+    var canvas = document.getElementById(id);
+    if (!canvas || !canvas.getContext) return null;
+    var ctx = canvas.getContext("2d");
+    var state = { canvas: canvas, ctx: ctx, W: 0, H: 0 };
+    state.resize = function () {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var r = canvas.parentElement.getBoundingClientRect();
+      state.W = Math.max(1, r.width);
+      state.H = Math.max(1, r.height);
+      canvas.width = Math.round(state.W * dpr);
+      canvas.height = Math.round(state.H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    state.resize();
+    return state;
+  }
+
+  /* Run a draw(t) loop with a static fallback frame for reduced motion.
+     Lazy-init: the loop only runs while the canvas is on screen. */
+  function runFigure(state, draw, staticT) {
+    var rafId = null, last = null, t = 6, inView = false;
+
+    function frame(ts) {
+      if (last === null) last = ts;
+      t += Math.min((ts - last) / 1000, 0.1);
+      last = ts;
+      draw(t);
+      rafId = requestAnimationFrame(frame);
+    }
+    function stop() {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      last = null;
+    }
+    function apply() {
+      if (reducedMq.matches) {
+        stop();
+        draw(staticT);
+      } else if (inView && !rafId) {
+        rafId = requestAnimationFrame(frame);
+      } else if (!inView) {
+        stop();
       }
-      const io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            io.unobserve(entry.target);
+    }
+
+    window.addEventListener("resize", function () {
+      state.resize();
+      if (reducedMq.matches || !rafId) draw(reducedMq.matches ? staticT : t);
+    });
+    if (reducedMq.addEventListener) reducedMq.addEventListener("change", apply);
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        inView = entries[0].isIntersecting;
+        apply();
+      }, { rootMargin: "80px" }).observe(state.canvas);
+    } else {
+      inView = true;
+      apply();
+    }
+    /* Ensure a frame exists before the first observer callback settles. */
+    draw(reducedMq.matches ? staticT : t);
+  }
+
+  /* ============================================================
+     Fig. 01 — defenders patrolling, incoming tracks, dashed comm
+     links eroding on a slow cycle while coordinated motion
+     continues. Sparse and quiet; defenders in navy, inbound
+     tracks in a restrained red.
+     ============================================================ */
+  (function () {
+    var st = setupCanvas("fig-01");
+    if (!st) return;
+    var ctx = st.ctx;
+
+    var NAVY = "#1f3a5f";
+    var NAVY_FAINT = "rgba(31, 58, 95, 0.35)";
+    var RED = "#7a2020";
+    var RED_TRAIL = "rgba(122, 32, 32, 0.30)";
+
+    var ND = 6, NT = 7;
+
+    /* Defenders drift on slow looping paths around fixed anchors. */
+    var defenders = [];
+    for (var i = 0; i < ND; i++) {
+      defenders.push({
+        ax: 0.16 + 0.22 * prand(i + 1) + (i % 3) * 0.06,
+        ay: 0.16 + 0.68 * (i / (ND - 1)),
+        r1: 12 + 20 * prand(i + 7),
+        r2: 9 + 15 * prand(i + 13),
+        w1: 0.38 + 0.26 * prand(i + 19),
+        w2: 0.25 + 0.19 * prand(i + 29),
+        ph: prand(i + 37) * Math.PI * 2,
+        x: 0, y: 0
+      });
+    }
+
+    /* Inbound tracks enter from the right on gently curving paths. */
+    var threats = [];
+    function resetThreat(th, t, first) {
+      th.sy = 0.08 + 0.84 * prand(th.id * 3 + Math.floor(t) + 5);
+      th.gy = 0.18 + 0.64 * prand(th.id * 7 + Math.floor(t) + 11);
+      th.speed = 0.062 + 0.038 * prand(th.id * 11 + 17);
+      th.wob = 8 + 13 * prand(th.id * 13 + 23);
+      th.wf = 0.8 + 0.9 * prand(th.id * 17 + 31);
+      th.born = t + (first ? prand(th.id + 41) * 14 : 1.5 + prand(th.id * 19 + t) * 5);
+      th.alpha = 1;
+      th.state = "inbound";
+      th.hx = 0; th.hy = 0;
+    }
+    for (var j = 0; j < NT; j++) {
+      var th = { id: j };
+      resetThreat(th, 0, true);
+      threats.push(th);
+    }
+
+    function defenderPos(d, t) {
+      d.x = d.ax * st.W + Math.cos(t * d.w1 + d.ph) * d.r1 + Math.sin(t * 0.09) * 9;
+      d.y = d.ay * st.H + Math.sin(t * d.w2 + d.ph * 1.7) * d.r2 + Math.cos(t * 0.09 + 1.1) * 7;
+    }
+
+    function threatPos(th, t) {
+      var u = Math.max(0, (t - th.born) * th.speed);
+      var x = st.W * (1.02 - u * 1.15);
+      var y = st.H * (th.sy + (th.gy - th.sy) * Math.min(u * 1.15, 1)) +
+              Math.sin(t * th.wf + th.id) * th.wob * Math.min(u * 3, 1);
+      return { x: x, y: y, u: u };
+    }
+
+    /* Link visibility follows a slow scripted cycle. */
+    function linkHealth(t) {
+      var c = (t % 30) / 30;             /* 30 s cycle              */
+      if (c < 0.55) return 1 - c / 0.55; /* links erode over ~16 s  */
+      if (c < 0.85) return 0;            /* denied interval         */
+      return (c - 0.85) / 0.15;          /* links re-establish      */
+    }
+
+    function flicker(a, b, t) {
+      return 0.5 + 0.5 * Math.sin(t * (2.1 + prand(a * 5 + b) * 3.3) + a * 2 + b * 5);
+    }
+
+    function draw(t) {
+      ctx.clearRect(0, 0, st.W, st.H);
+
+      var health = linkHealth(t);
+
+      for (var a = 0; a < ND; a++) defenderPos(defenders[a], t);
+
+      /* Dashed communication links between nearby defenders. */
+      ctx.lineWidth = 1;
+      for (var a2 = 0; a2 < ND; a2++) {
+        for (var b = a2 + 1; b < ND; b++) {
+          var da = defenders[a2], db = defenders[b];
+          var dx = da.x - db.x, dy = da.y - db.y;
+          var dist = Math.sqrt(dx * dx + dy * dy);
+          var maxd = Math.min(st.W, 560) * 0.46;
+          if (dist > maxd) continue;
+          var fl = flicker(a2, b, t);
+          var alpha = health * (0.10 + 0.28 * fl) * (1 - dist / maxd + 0.25);
+          if (alpha <= 0.015) continue;
+          ctx.strokeStyle = "rgba(42, 39, 34, " + alpha.toFixed(3) + ")";
+          ctx.setLineDash([3, 5]);
+          ctx.beginPath();
+          ctx.moveTo(da.x, da.y);
+          ctx.lineTo(db.x, db.y);
+          ctx.stroke();
+        }
+      }
+      ctx.setLineDash([]);
+
+      /* Inbound tracks: quiet ink marks with short trails. */
+      for (var k = 0; k < NT; k++) {
+        var th2 = threats[k];
+        if (t < th2.born) continue;
+        if (th2.state === "inbound") {
+          var p = threatPos(th2, t);
+          if (p.x < -30 || p.u > 1.6) { resetThreat(th2, t, false); continue; }
+          for (var m = 0; m < ND; m++) {
+            var ddx = p.x - defenders[m].x, ddy = p.y - defenders[m].y;
+            if (ddx * ddx + ddy * ddy < 15 * 15) {
+              th2.state = "fading";
+              th2.hx = p.x; th2.hy = p.y;
+              th2.alpha = 1;
+              break;
+            }
           }
-        });
-      }, { threshold: 0.12 });
-      els.forEach(function (el) { io.observe(el); });
-    })();
-  </script>
+          if (th2.state === "inbound") {
+            var tail = threatPos(th2, t - 1.1);
+            ctx.strokeStyle = RED_TRAIL;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(tail.x, tail.y);
+            ctx.lineTo(p.x, p.y);
+            ctx.stroke();
+            ctx.fillStyle = RED;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        if (th2.state === "fading") {
+          /* Intercept moment — a quiet navy ring fading out. */
+          th2.alpha -= 0.035;
+          if (th2.alpha <= 0) { resetThreat(th2, t, false); continue; }
+          var ringR = 4 + (1 - th2.alpha) * 14;
+          ctx.strokeStyle = "rgba(31, 58, 95, " + (th2.alpha * 0.55).toFixed(3) + ")";
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.arc(th2.hx, th2.hy, ringR, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.fillStyle = "rgba(31, 58, 95, " + (th2.alpha * 0.85).toFixed(3) + ")";
+          ctx.beginPath();
+          ctx.arc(th2.hx, th2.hy, 2.4 * th2.alpha, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      /* Defenders: open ring with filled navy core. */
+      for (var n = 0; n < ND; n++) {
+        var d2 = defenders[n];
+        ctx.strokeStyle = NAVY_FAINT;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(d2.x, d2.y, 7, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = NAVY;
+        ctx.beginPath();
+        ctx.arc(d2.x, d2.y, 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    runFigure(st, draw, 9.5);
+  })();
+
+  /* ============================================================
+     Fig. 02 — engagement-timeline strip with a moving sweep
+     cursor. Top lane: comm ticks thinning to nothing across the
+     shaded denied interval. Bottom lane: intercept marks at a
+     steady cadence throughout. Events pulse softly as the cursor
+     passes. 36 s cycle.
+     ============================================================ */
+  (function () {
+    var st = setupCanvas("fig-02");
+    if (!st) return;
+    var ctx = st.ctx;
+    var P = 36;
+    var D0 = 0.45, D1 = 0.72, DC = (D0 + D1) / 2, DH = (D1 - D0) / 2;
+
+    /* Comm ticks: density thins toward the denied interval's center. */
+    var comm = [];
+    for (var i = 0; i < 72; i++) {
+      var x = 0.03 + 0.94 * ((i + 0.4 * prand(i * 3 + 1)) / 72);
+      var din = Math.max(0, 1 - Math.abs(x - DC) / DH);
+      if (prand(i * 7 + 3) < din * 1.25) continue;
+      comm.push(x);
+    }
+    /* Intercept marks: steady cadence straight through. */
+    var icept = [];
+    for (var k = 0; k < 22; k++) {
+      icept.push(0.035 + 0.925 * (k / 21) + (prand(k * 5 + 9) - 0.5) * 0.008);
+    }
+
+    function pulseFor(cx, ex, W) {
+      var d = cx - ex;
+      if (d < 0 || d > W * 0.14) return 0;
+      return Math.exp(-d / (W * 0.045));
+    }
+
+    function draw(t) {
+      var W = st.W, H = st.H;
+      ctx.clearRect(0, 0, W, H);
+      var yTop = H * 0.34, yBot = H * 0.72;
+      var cx = ((t % P) / P) * W;
+
+      /* Denied interval: soft-edged darker paper band. */
+      var g = ctx.createLinearGradient(W * D0 - 14, 0, W * D1 + 14, 0);
+      g.addColorStop(0, "rgba(28, 26, 23, 0)");
+      g.addColorStop(0.08, "rgba(28, 26, 23, 0.05)");
+      g.addColorStop(0.92, "rgba(28, 26, 23, 0.05)");
+      g.addColorStop(1, "rgba(28, 26, 23, 0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(W * D0 - 14, 0, W * (D1 - D0) + 28, H);
+
+      var fs = Math.max(8, Math.min(10.5, W / 84));
+      ctx.font = "700 " + fs + "px " + MONO;
+      ctx.fillStyle = "rgba(28, 26, 23, 0.45)";
+      ctx.textAlign = "center";
+      ctx.fillText("DENIED INTERVAL", W * DC, H * 0.11);
+      ctx.textAlign = "left";
+      ctx.fillStyle = "rgba(28, 26, 23, 0.5)";
+      ctx.fillText("COMM", 12, yTop - H * 0.11);
+      ctx.fillText("INTERCEPTS", 12, yBot - H * 0.11);
+
+      /* Lane baselines. */
+      ctx.strokeStyle = "rgba(28, 26, 23, 0.18)";
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(0, yTop); ctx.lineTo(W, yTop); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, yBot); ctx.lineTo(W, yBot); ctx.stroke();
+
+      /* Comm ticks (ink). */
+      for (var i2 = 0; i2 < comm.length; i2++) {
+        var ex = comm[i2] * W;
+        var p = pulseFor(cx, ex, W);
+        var h = H * 0.055 + H * 0.045 * p;
+        ctx.strokeStyle = "rgba(42, 39, 34, " + (0.45 + 0.5 * p).toFixed(3) + ")";
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(ex, yTop - h); ctx.lineTo(ex, yTop); ctx.stroke();
+        if (p > 0.04) {
+          ctx.fillStyle = "rgba(42, 39, 34, " + (0.10 * p).toFixed(3) + ")";
+          ctx.beginPath(); ctx.arc(ex, yTop - h / 2, 7 * p + 2, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      /* Intercept marks (navy). */
+      for (var k2 = 0; k2 < icept.length; k2++) {
+        var ex2 = icept[k2] * W;
+        var p2 = pulseFor(cx, ex2, W);
+        var h2 = H * 0.07 + H * 0.05 * p2;
+        ctx.strokeStyle = "rgba(31, 58, 95, " + (0.55 + 0.45 * p2).toFixed(3) + ")";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(ex2, yBot - h2); ctx.lineTo(ex2, yBot); ctx.stroke();
+        if (p2 > 0.04) {
+          ctx.fillStyle = "rgba(31, 58, 95, " + (0.13 * p2).toFixed(3) + ")";
+          ctx.beginPath(); ctx.arc(ex2, yBot - h2 / 2, 8 * p2 + 2, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      /* Sweep cursor. */
+      ctx.strokeStyle = "rgba(28, 26, 23, 0.5)";
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(cx, H * 0.05); ctx.lineTo(cx, H * 0.95); ctx.stroke();
+      ctx.fillStyle = "rgba(28, 26, 23, 0.6)";
+      ctx.beginPath(); ctx.arc(cx, H * 0.05, 2, 0, Math.PI * 2); ctx.fill();
+    }
+
+    runFigure(st, draw, 21.6);
+  })();
+
+  /* Fig. 03 is a static inline SVG — no script. */
+})();
+</script>
 
 </body>
 </html>
