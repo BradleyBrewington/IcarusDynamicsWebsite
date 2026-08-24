@@ -654,6 +654,34 @@
     width: 1px;
     overflow: hidden;
   }
+  .form-error {
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.55;
+    color: #7a2020;
+    border-left: 3px solid #7a2020;
+    padding: 10px 14px;
+    margin-bottom: 18px;
+  }
+  .form-error a { color: inherit; }
+  .form-received {
+    border: 1px solid var(--ink);
+    border-top: 3px solid var(--accent);
+    padding: 32px 28px 36px;
+    background: var(--paper);
+  }
+  .form-received .fr-head {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .form-received p + p { margin-top: 10px; }
+  .form-received:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .btn[disabled] { opacity: 0.6; cursor: default; }
 
   /* ---------- Footer ---------- */
   footer {
@@ -949,7 +977,6 @@
         </p>
       </div>
       <div class="contact-form">
-        <!-- TODO(Brad): replace FORM_ID_HERE with your Formspree form ID before merge -->
         <form class="contact" action="https://formspree.io/f/xyegabgb" method="POST">
           <div class="field">
             <label for="f-name">Name</label>
@@ -975,8 +1002,14 @@
             <label for="f-gotcha" tabindex="-1">Leave this field empty</label>
             <input id="f-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
           </div>
+          <p class="form-error" id="form-error" hidden>Something went wrong and your message was not sent. Please try again, or email <a href="mailto:bradbrewington@icarusdynamicsllc.com">bradbrewington@icarusdynamicsllc.com</a> directly.</p>
           <button class="btn" type="submit">Start a Conversation</button>
         </form>
+        <div class="form-received" id="form-received" role="status" tabindex="-1" hidden>
+          <p class="fr-head">Message received</p>
+          <p>Thank you — your message has been delivered.</p>
+          <p>You&rsquo;ll hear back directly from the principal engineer.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -1356,6 +1389,41 @@
   })();
 
   /* Fig. 03 is a static inline SVG — no script. */
+})();
+</script>
+
+<script>
+/* Contact form: submit in place, confirm inline. Falls back to a normal
+   POST (Formspree-hosted confirmation page) when fetch is unavailable. */
+(function () {
+  var form = document.querySelector('form.contact');
+  if (!form || typeof window.fetch !== 'function') return;
+  var btn = form.querySelector('button[type="submit"]');
+  var err = document.getElementById('form-error');
+  var received = document.getElementById('form-received');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    err.hidden = true;
+    btn.disabled = true;
+    var idleLabel = btn.textContent;
+    btn.textContent = 'Sending…';
+
+    fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    }).then(function (res) {
+      if (!res.ok) throw new Error('status ' + res.status);
+      form.hidden = true;
+      received.hidden = false;
+      received.focus();
+    }).catch(function () {
+      err.hidden = false;
+      btn.disabled = false;
+      btn.textContent = idleLabel;
+    });
+  });
 })();
 </script>
 
